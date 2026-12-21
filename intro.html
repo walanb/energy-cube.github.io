@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目介绍 · 能源魔方</title>
+<style>
+  :root{
+    --bg:#04070e;
+    --cyan:#22d3ee;
+    --blue:#4f7cff;
+    --text:#e6f1ff;
+    --muted:#8ea3bf;
+    --line:rgba(34,211,238,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    background:var(--bg);color:var(--text);min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 40px;
+  }
+
+  /* 背景 */
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .bg-grid{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(34,211,238,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,211,238,.06) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 85% 55% at 50% 25%, #000 20%, transparent 100%);
+    -webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 25%, #000 20%, transparent 100%);
+  }
+  .bg-glow{
+    position:absolute;left:50%;top:10%;width:900px;height:900px;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(34,211,238,.14) 0%, rgba(79,124,255,.08) 40%, transparent 70%);
+  }
+  .bg-vignette{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 25%, transparent 20%, rgba(4,7,14,.82) 80%, #04070e 100%);
+  }
+
+  .page{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px;}
+
+  /* 顶栏 */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 0 8px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.05em;font-size:15px;}
+  .brand svg{width:28px;height:28px;filter:drop-shadow(0 0 8px rgba(34,211,238,.5));}
+  .back{
+    font-size:13px;color:var(--muted);text-decoration:none;
+    border:1px solid var(--line);padding:7px 14px;border-radius:999px;
+    background:rgba(34,211,238,.05);
+  }
+  .back:hover{color:#fff;border-color:rgba(34,211,238,.6);}
+
+  /* 标题区 */
+  .hero{
+    margin-top:44px;text-align:center;
+  }
+  .hero .eyebrow{
+    font-size:12px;letter-spacing:.28em;color:#7fdff5;text-transform:uppercase;
+  }
+  .hero h1{
+    margin-top:16px;
+    font-size:clamp(40px,9vw,76px);
+    font-weight:800;letter-spacing:.1em;line-height:1.1;
+    background:linear-gradient(180deg,#ffffff 10%, #8be9ff 55%, #4f7cff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 28px rgba(34,211,238,.3));
+  }
+  .hero .divider{
+    margin:26px auto 0;width:120px;height:2px;
+    background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+  }
+
+  /* 人员信息 */
+  .people{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:12px;margin-top:36px;
+  }
+  .person{
+    border:1px solid rgba(34,211,238,.16);border-radius:14px;
+    background:rgba(13,19,30,.72);padding:18px 20px;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .person .k{font-size:12px;color:var(--muted);letter-spacing:.1em;}
+  .person .v{font-size:19px;font-weight:700;letter-spacing:.06em;}
+
+  /* 正文 */
+  .intro{
+    margin-top:28px;padding:26px 26px 26px 28px;
+    border:1px solid rgba(34,211,238,.16);border-left:3px solid var(--cyan);
+    border-radius:14px;background:rgba(13,19,30,.72);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .intro p{
+    font-size:clamp(15px,2.4vw,17px);line-height:1.9;color:#cfe4f5;
+    letter-spacing:.03em;
+  }
+
+  /* 底部按钮 */
+  .actions{
+    display:flex;gap:16px;margin-top:36px;justify-content:center;flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:160px;padding:14px 30px;
+    font-size:14px;font-weight:600;letter-spacing:.08em;
+    border-radius:12px;text-decoration:none;cursor:pointer;
+    transition:all .25s ease;
+  }
+  .btn-ghost{
+    color:#bfe9ff;border:1px solid rgba(34,211,238,.35);
+    background:rgba(34,211,238,.06);
+  }
+  .btn-ghost:hover{
+    transform:translateY(-2px);
+    border-color:rgba(34,211,238,.8);
+    background:rgba(34,211,238,.14);
+  }
+
+  .foot{
+    margin-top:40px;text-align:center;font-size:12px;
+    color:rgba(142,163,191,.55);letter-spacing:.06em;
+  }
+
+  @media (max-width:420px){
+    .hero{margin-top:32px;}
+    .intro{padding:20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <polygon points="32,6 58,20 32,34 6,20" fill="#22d3ee" fill-opacity=".9"/>
+        <polygon points="6,20 32,34 32,58 6,44" fill="#22d3ee" fill-opacity=".45"/>
+        <polygon points="58,20 32,34 32,58 58,44" fill="#4f7cff" fill-opacity=".62"/>
+      </svg>
+      <span>能源魔方</span>
+    </div>
+    <a class="back" href="index.html">返回首页</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Project Introduction</div>
+      <h1>能源魔方</h1>
+      <div class="divider"></div>
+    </section>
+
+    <section class="people">
+      <div class="person">
+        <div class="k">项目负责人</div>
+        <div class="v">陈泓举</div>
+      </div>
+      <div class="person">
+        <div class="k">指导老师</div>
+        <div class="v">程昕</div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <p>我们是来自电力工程学院的能源魔方团队。</p>
+    </section>
+
+    <div class="actions">
+      <a class="btn btn-ghost" href="index.html">返回首页</a>
+    </div>
+  </main>
+
+  <footer class="foot">© 2026 能源魔方 · 设备信息一码直达</footer>
+</div>
+
+</body>
+</html>
