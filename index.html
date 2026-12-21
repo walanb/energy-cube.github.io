@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>设备信息 · 能源魔方</title>
+<style>
+  :root{
+    --bg:#04070e;
+    --cyan:#22d3ee;
+    --blue:#4f7cff;
+    --text:#e6f1ff;
+    --muted:#8ea3bf;
+    --line:rgba(34,211,238,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    background:var(--bg);color:var(--text);min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 40px;
+  }
+
+  /* 背景 */
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .bg-grid{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(34,211,238,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,211,238,.06) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 85% 55% at 50% 30%, #000 20%, transparent 100%);
+    -webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 30%, #000 20%, transparent 100%);
+  }
+  .bg-glow{
+    position:absolute;left:50%;top:12%;width:900px;height:900px;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle, rgba(34,211,238,.14) 0%, rgba(79,124,255,.08) 40%, transparent 70%);
+  }
+  .bg-vignette{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 30%, transparent 20%, rgba(4,7,14,.8) 80%, #04070e 100%);
+  }
+
+  .page{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px;}
+
+  /* 顶栏 */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 0 8px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.05em;font-size:15px;}
+  .brand svg{width:28px;height:28px;filter:drop-shadow(0 0 8px rgba(34,211,238,.5));}
+  .back{
+    font-size:13px;color:var(--muted);text-decoration:none;
+    border:1px solid var(--line);padding:7px 14px;border-radius:999px;
+    background:rgba(34,211,238,.05);
+  }
+  .back:hover{color:#fff;border-color:rgba(34,211,238,.6);}
+
+  /* 设备标题卡 */
+  .device-head{
+    margin-top:22px;padding:24px;
+    border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(160deg, rgba(34,211,238,.10), rgba(79,124,255,.05) 60%, rgba(4,7,14,.2));
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .device-head .eyebrow{
+    font-size:12px;letter-spacing:.18em;color:#7fdff5;text-transform:uppercase;
+  }
+  .device-head h1{
+    margin-top:8px;font-size:clamp(22px,5vw,32px);letter-spacing:.04em;line-height:1.25;
+  }
+  .device-head .sn{
+    margin-top:10px;font-size:14px;color:var(--muted);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;
+  }
+  .status{
+    display:inline-flex;align-items:center;gap:7px;
+    margin-top:16px;padding:6px 14px;border-radius:999px;
+    font-size:13px;border:1px solid rgba(34,211,238,.4);
+    background:rgba(34,211,238,.10);color:#9fe8ff;
+  }
+  .status i{
+    width:7px;height:7px;border-radius:50%;background:var(--cyan);
+    box-shadow:0 0 8px var(--cyan);
+  }
+  .status.warn{border-color:rgba(250,204,21,.45);background:rgba(250,204,21,.10);color:#fde68a;}
+  .status.warn i{background:#facc15;box-shadow:0 0 8px #facc15;}
+  .status.off{border-color:rgba(148,163,184,.4);background:rgba(148,163,184,.10);color:#cbd5e1;}
+  .status.off i{background:#94a3b8;box-shadow:none;}
+
+  /* 信息网格 */
+  .section-title{
+    margin:28px 0 12px;font-size:13px;letter-spacing:.16em;color:#7fdff5;
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-title::after{
+    content:"";flex:1;height:1px;
+    background:linear-gradient(90deg, var(--line), transparent);
+  }
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;
+  }
+  .cell{
+    border:1px solid rgba(34,211,238,.14);border-radius:12px;
+    background:rgba(13,19,30,.72);padding:16px 18px;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .cell .k{font-size:12px;color:var(--muted);letter-spacing:.08em;}
+  .cell .v{
+    margin-top:7px;font-size:16px;font-weight:600;line-height:1.4;
+    word-break:break-all;
+  }
+  .cell .v.mono{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.04em;font-size:15px;
+  }
+
+  /* 错误态 */
+  .empty{
+    margin-top:40px;padding:40px 24px;text-align:center;
+    border:1px dashed rgba(34,211,238,.3);border-radius:16px;
+    background:rgba(13,19,30,.6);
+  }
+  .empty h2{font-size:19px;margin-bottom:10px;}
+  .empty p{font-size:14px;color:var(--muted);line-height:1.8;}
+
+  .foot{
+    margin-top:36px;text-align:center;font-size:12px;
+    color:rgba(142,163,191,.55);letter-spacing:.06em;
+  }
+
+  @media (max-width:420px){
+    .grid{grid-template-columns:1fr;}
+    .device-head{padding:20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <polygon points="32,6 58,20 32,34 6,20" fill="#22d3ee" fill-opacity=".9"/>
+        <polygon points="6,20 32,34 32,58 6,44" fill="#22d3ee" fill-opacity=".45"/>
+        <polygon points="58,20 32,34 32,58 58,44" fill="#4f7cff" fill-opacity=".62"/>
+      </svg>
+      <span>能源魔方</span>
+    </div>
+    <a class="back" href="index.html">返回首页</a>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="foot">© 2026 能源魔方 · 设备信息一码直达</footer>
+</div>
+
+<script>
+/* ========= 设备数据（先写死示例，后续可换成 JSON 文件） ========= */
+const devices = {
+  "EC-2024-001": {
+    name: "储能一体柜 A1",
+    model: "EC-ESS-215K",
+    type: "储能设备",
+    factoryDate: "2024-03-18",
+    installDate: "2024-04-26",
+    capacity: "215 kWh",
+    location: "1 号储能区 A 排",
+    manufacturer: "能源魔方制造基地",
+    status: "运行中"
+  },
+  "EC-2024-002": {
+    name: "储能一体柜 A2",
+    model: "EC-ESS-215K",
+    type: "储能设备",
+    factoryDate: "2024-03-20",
+    installDate: "2024-04-26",
+    capacity: "215 kWh",
+    location: "1 号储能区 A 排",
+    manufacturer: "能源魔方制造基地",
+    status: "待机"
+  },
+  "EC-2023-117": {
+    name: "箱式变电站 3 号",
+    model: "EC-BOX-1250",
+    type: "变电站设备",
+    factoryDate: "2023-11-05",
+    installDate: "2023-12-12",
+    capacity: "1250 kVA",
+    location: "东区配电房",
+    manufacturer: "能源魔方制造基地",
+    status: "维护中"
+  }
+};
+
+/* 字段展示配置：改这里就能调整页面显示哪些信息、顺序和标签 */
+const fieldConfig = [
+  { key: "model",        label: "设备型号",   mono: true },
+  { key: "type",         label: "设备类型" },
+  { key: "factoryDate",  label: "出厂时间" },
+  { key: "installDate",  label: "投运时间" },
+  { key: "capacity",     label: "额定容量" },
+  { key: "location",     label: "安装位置" },
+  { key: "manufacturer", label: "生产厂家" }
+];
+
+const app = document.getElementById("app");
+const id = new URLSearchParams(location.search).get("id");
+
+if (!id) {
+  renderEmpty("缺少设备编号", "请通过扫描设备上的二维码进入本页面，链接中需要包含设备编号参数。");
+} else if (!devices[id]) {
+  renderEmpty("未找到该设备", "设备编号 " + id + " 暂无记录，请确认二维码是否有效，或联系管理员录入设备信息。");
+} else {
+  renderDevice(id, devices[id]);
+}
+
+function renderDevice(id, d) {
+  const statusClass = d.status === "运行中" ? "" : (d.status === "待机" ? " warn" : " off");
+
+  const cells = fieldConfig.map(f => {
+    const val = d[f.key] ?? "—";
+    return `<div class="cell">
+      <div class="k">${f.label}</div>
+      <div class="v${f.mono ? " mono" : ""}">${escapeHtml(String(val))}</div>
+    </div>`;
+  }).join("");
+
+  app.innerHTML = `
+    <section class="device-head">
+      <div class="eyebrow">Device Information</div>
+      <h1>${escapeHtml(d.name)}</h1>
+      <div class="sn">设备编号：${escapeHtml(id)}</div>
+      <div class="status ${statusClass}"><i></i>${escapeHtml(d.status)}</div>
+    </section>
+
+    <div class="section-title">设备信息</div>
+    <section class="grid">${cells}</section>
+  `;
+}
+
+function renderEmpty(title, desc) {
+  app.innerHTML = `
+    <div class="empty">
+      <h2>${escapeHtml(title)}</h2>
+      <p>${escapeHtml(desc)}</p>
+    </div>
+  `;
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+</script>
+
+</body>
+</html>
