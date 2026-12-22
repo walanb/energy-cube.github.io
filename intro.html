@@ -6,143 +6,167 @@
 <title>项目介绍 · 能源魔方</title>
 <style>
   :root{
-    --bg:#04070e;
     --cyan:#22d3ee;
     --blue:#4f7cff;
-    --text:#e6f1ff;
-    --muted:#8ea3bf;
-    --line:rgba(34,211,238,.22);
+    --text:#f4f8ff;
+    --muted:rgba(230,241,255,.78);
+    --bg-image: url('images/bg-grid.svg');
   }
+
   *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{min-height:100%;}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
-    background:var(--bg);color:var(--text);min-height:100vh;
+    background:#05080f;
+    color:var(--text);
     -webkit-font-smoothing:antialiased;
-    padding:0 0 40px;
   }
 
-  /* 背景 */
-  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
-  .bg-grid{
-    position:absolute;inset:0;
-    background-image:
-      linear-gradient(rgba(34,211,238,.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(34,211,238,.06) 1px, transparent 1px);
-    background-size:48px 48px;
-    mask-image:radial-gradient(ellipse 85% 55% at 50% 25%, #000 20%, transparent 100%);
-    -webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 25%, #000 20%, transparent 100%);
+  /* 背景图 + 低透明度黑色遮挡（与主页一致） */
+  .bg-layer{
+    position:fixed;inset:0;z-index:0;
+    background-color:#05080f;
+    background-image:var(--bg-image), radial-gradient(ellipse at 50% 35%, #0d1b2e 0%, #05080f 75%);
+    background-size:cover, cover;
+    background-position:center, center;
+    background-repeat:no-repeat, no-repeat;
   }
-  .bg-glow{
-    position:absolute;left:50%;top:10%;width:900px;height:900px;
-    transform:translate(-50%,-50%);
-    background:radial-gradient(circle, rgba(34,211,238,.14) 0%, rgba(79,124,255,.08) 40%, transparent 70%);
-  }
-  .bg-vignette{
-    position:absolute;inset:0;
-    background:radial-gradient(ellipse at 50% 25%, transparent 20%, rgba(4,7,14,.82) 80%, #04070e 100%);
+  .bg-mask{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.46) 58%, rgba(0,0,0,.72) 100%),
+      linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.46));
   }
 
-  .page{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px;}
+  .page{
+    position:relative;z-index:2;
+    min-height:100vh;
+    max-width:760px;
+    margin:0 auto;
+    padding:28px 20px 48px;
+    display:flex;
+    flex-direction:column;
+  }
 
-  /* 顶栏 */
   .topbar{
     display:flex;align-items:center;justify-content:space-between;
-    padding:20px 0 8px;
   }
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.05em;font-size:15px;}
-  .brand svg{width:28px;height:28px;filter:drop-shadow(0 0 8px rgba(34,211,238,.5));}
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:600;letter-spacing:3px;font-size:14px;color:#fff;
+  }
+  .brand svg{width:26px;height:26px;filter:drop-shadow(0 0 8px rgba(34,211,238,.5));}
+
   .back{
-    font-size:13px;color:var(--muted);text-decoration:none;
-    border:1px solid var(--line);padding:7px 14px;border-radius:999px;
-    background:rgba(34,211,238,.05);
-  }
-  .back:hover{color:#fff;border-color:rgba(34,211,238,.6);}
-
-  /* 标题区 */
-  .hero{
-    margin-top:44px;text-align:center;
-  }
-  .hero .eyebrow{
-    font-size:12px;letter-spacing:.28em;color:#7fdff5;text-transform:uppercase;
-  }
-  .hero h1{
-    margin-top:16px;
-    font-size:clamp(40px,9vw,76px);
-    font-weight:800;letter-spacing:.1em;line-height:1.1;
-    background:linear-gradient(180deg,#ffffff 10%, #8be9ff 55%, #4f7cff 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 28px rgba(34,211,238,.3));
-  }
-  .hero .divider{
-    margin:26px auto 0;width:120px;height:2px;
-    background:linear-gradient(90deg, transparent, var(--cyan), transparent);
-  }
-
-  /* 人员信息 */
-  .people{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:12px;margin-top:36px;
-  }
-  .person{
-    border:1px solid rgba(34,211,238,.16);border-radius:14px;
-    background:rgba(13,19,30,.72);padding:18px 20px;
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-    display:flex;flex-direction:column;gap:8px;
-  }
-  .person .k{font-size:12px;color:var(--muted);letter-spacing:.1em;}
-  .person .v{font-size:19px;font-weight:700;letter-spacing:.06em;}
-
-  /* 正文 */
-  .intro{
-    margin-top:28px;padding:26px 26px 26px 28px;
-    border:1px solid rgba(34,211,238,.16);border-left:3px solid var(--cyan);
-    border-radius:14px;background:rgba(13,19,30,.72);
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  }
-  .intro p{
-    font-size:clamp(15px,2.4vw,17px);line-height:1.9;color:#cfe4f5;
-    letter-spacing:.03em;
-  }
-
-  /* 底部按钮 */
-  .actions{
-    display:flex;gap:16px;margin-top:36px;justify-content:center;flex-wrap:wrap;
-  }
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;
-    min-width:160px;padding:14px 30px;
-    font-size:14px;font-weight:600;letter-spacing:.08em;
-    border-radius:12px;text-decoration:none;cursor:pointer;
+    font-size:13px;letter-spacing:1px;color:rgba(255,255,255,.85);
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,.30);
+    padding:7px 16px;border-radius:999px;
+    background:rgba(10,14,22,.40);
+    backdrop-filter:blur(8px);
     transition:all .25s ease;
   }
-  .btn-ghost{
-    color:#bfe9ff;border:1px solid rgba(34,211,238,.35);
-    background:rgba(34,211,238,.06);
+  .back:hover{
+    border-color:rgba(126,240,255,.85);
+    background:rgba(34,211,238,.16);
+    color:#fff;
   }
-  .btn-ghost:hover{
+
+  .hero{
+    margin-top:14vh;
+    text-align:center;
+  }
+  .eyebrow{
+    font-size:11px;letter-spacing:.32em;color:rgba(126,240,255,.82);
+    text-transform:uppercase;
+  }
+  .hero h1{
+    margin-top:14px;
+    font-size:clamp(36px, 8vw, 68px);
+    font-weight:600;
+    letter-spacing:8px;
+    text-indent:8px;
+    line-height:1.15;
+    color:#fff;
+    text-shadow:0 0 28px rgba(34,211,238,.35), 0 3px 18px rgba(0,0,0,.65);
+  }
+  .divider{
+    margin:26px auto 0;
+    width:130px;height:1px;
+    background:linear-gradient(90deg, transparent, rgba(126,240,255,.85), transparent);
+  }
+
+  .intro-card{
+    margin-top:38px;
+    padding:30px 28px;
+    border-radius:16px;
+    border:1px solid rgba(126,240,255,.26);
+    background:rgba(10,16,26,.55);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 10px 40px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.03);
+    position:relative;
+    overflow:hidden;
+  }
+  .intro-card::before{
+    content:"";
+    position:absolute;top:0;left:0;width:100%;height:1px;
+    background:linear-gradient(90deg, transparent, rgba(126,240,255,.55), transparent);
+  }
+  .intro-card p{
+    font-size:clamp(15px, 2.2vw, 18px);
+    line-height:2;
+    letter-spacing:2px;
+    color:rgba(236,246,255,.92);
+    text-align:center;
+  }
+
+  .actions{
+    margin-top:34px;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+  }
+  .pill{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:112px;padding:9px 24px;
+    font-size:13px;letter-spacing:2px;
+    color:rgba(255,255,255,.9);
+    text-decoration:none;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.34);
+    background:rgba(10,14,22,.40);
+    backdrop-filter:blur(8px);
+    transition:all .25s ease;
+  }
+  .pill:hover{
+    border-color:rgba(126,240,255,.85);
+    background:rgba(34,211,238,.16);
+    color:#fff;
     transform:translateY(-2px);
-    border-color:rgba(34,211,238,.8);
-    background:rgba(34,211,238,.14);
+    box-shadow:0 8px 24px rgba(34,211,238,.22);
   }
 
   .foot{
-    margin-top:40px;text-align:center;font-size:12px;
-    color:rgba(142,163,191,.55);letter-spacing:.06em;
+    margin-top:auto;
+    padding-top:40px;
+    text-align:center;
+    font-size:12px;
+    letter-spacing:2px;
+    color:rgba(200,220,240,.45);
   }
 
-  @media (max-width:420px){
-    .hero{margin-top:32px;}
-    .intro{padding:20px;}
+  @media (max-width:520px){
+    .hero{margin-top:10vh;}
+    .hero h1{letter-spacing:5px;text-indent:5px;}
+    .intro-card{padding:24px 20px;}
   }
 </style>
 </head>
 <body>
 
-<div class="bg" aria-hidden="true">
-  <div class="bg-grid"></div>
-  <div class="bg-glow"></div>
-  <div class="bg-vignette"></div>
-</div>
+<div class="bg-layer" aria-hidden="true"></div>
+<div class="bg-mask" aria-hidden="true"></div>
 
 <div class="page">
   <header class="topbar">
@@ -164,16 +188,16 @@
       <div class="divider"></div>
     </section>
 
-    <section class="intro">
+    <section class="intro-card">
       <p>我们是来自电力工程学院的能源魔方团队。</p>
     </section>
 
     <div class="actions">
-      <a class="btn btn-ghost" href="index.html">返回首页</a>
+      <a class="pill" href="index.html">返回首页</a>
     </div>
   </main>
 
-  <footer class="foot">© 2026 能源魔方 · 设备信息一码直达</footer>
+  <footer class="foot">© 2026 能源魔方 · 智绘模块化场站新生态</footer>
 </div>
 
 </body>
