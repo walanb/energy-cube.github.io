@@ -205,7 +205,29 @@
     .pill{padding:7px 16px;min-width:76px;font-size:12px;}
     .actions{gap:10px;}
   }
+
+  /* 已看过动画：直接显示最终状态，避免返回首页时重播 */
+  .has-seen .curtain{opacity:0;visibility:hidden;transition:none;}
+  .has-seen .bg-layer,
+  .has-seen .bg-mask{opacity:1;transition:none;}
+  .has-seen .title,
+  .has-seen .subtitle,
+  .has-seen .tagline,
+  .has-seen .actions,
+  .has-seen .social{
+    opacity:1;
+    transform:translateY(0);
+    transition:none;
+  }
 </style>
+
+<script>
+  try {
+    if (sessionStorage.getItem('energy-cube-home-animated') === '1') {
+      document.documentElement.classList.add('has-seen');
+    }
+  } catch (e) {}
+</script>
 </head>
 <body>
 
@@ -244,6 +266,9 @@
 
 <script>
 (() => {
+  const hasSeen = document.documentElement.classList.contains('has-seen');
+  let isStatic = hasSeen;
+
   const model = { faces: [], edges: [], details: [], allPoints: [] };
 
   function addBox(cx, cy, cz, w, h, d, opt = {}) {
@@ -405,8 +430,10 @@
     target = { cx, cy, scale };
   }
 
-  window.addEventListener('resize', resize);
-  resize();
+  window.addEventListener('resize', () => {
+    resize();
+    if (isStatic) requestAnimationFrame(render);
+  });
 
   const T = {
     drawStart: 500,
@@ -421,7 +448,7 @@
   let bgShown = false, textShown = false;
 
   function render(now) {
-    const t = now - startTime;
+    const t = isStatic ? 99999 : now - startTime;
     ctx.clearRect(0, 0, W, H);
 
     const drawRaw = clamp((t - T.drawStart) / drawDuration, 0, 1);
@@ -510,7 +537,7 @@
         ctx.lineTo(ex, ey);
         ctx.stroke();
 
-        if (p < 1 && t < T.drawEnd) {
+        if (p < 1 && t < T.drawEnd && !isStatic) {
           ctx.fillStyle = 'rgba(200,250,255,0.95)';
           ctx.beginPath();
           ctx.arc(ex, ey, 1.5, 0, Math.PI * 2);
@@ -546,15 +573,24 @@
       setTimeout(() => document.getElementById('tagline').classList.add('show'), 200);
       setTimeout(() => document.getElementById('actions').classList.add('show'), 340);
       setTimeout(() => document.getElementById('social').classList.add('show'), 480);
+      try { sessionStorage.setItem('energy-cube-home-animated', '1'); } catch (e) {}
     }
 
-    requestAnimationFrame(render);
+    if (!isStatic) {
+      if (t >= T.textStart + 1000) {
+        isStatic = true;
+      } else {
+        requestAnimationFrame(render);
+      }
+    }
   }
 
   document.querySelectorAll('a[href="#"]').forEach(a => {
     a.addEventListener('click', e => e.preventDefault());
   });
 
+  // 初始化尺寸后启动；已看过动画时只绘制最终帧，不再循环
+  resize();
   requestAnimationFrame(render);
 })();
 </script>
