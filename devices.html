@@ -10,18 +10,15 @@
     --blue:#4f7cff;
     --text:#f4f8ff;
     --muted:rgba(230,241,255,.75);
+    --line:rgba(126,240,255,.22);
     --bg-image: url('images/bg-grid.svg');
   }
-
   *{margin:0;padding:0;box-sizing:border-box;}
-  html,body{min-height:100%;}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
-    background:#05080f;
-    color:var(--text);
-    -webkit-font-smoothing:antialiased;
+    background:#05080f;color:var(--text);
+    -webkit-font-smoothing:antialiased;line-height:1.6;
   }
-
   .bg-layer{
     position:fixed;inset:0;z-index:0;
     background-color:#05080f;
@@ -33,214 +30,128 @@
   .bg-mask{
     position:fixed;inset:0;z-index:1;pointer-events:none;
     background:
-      radial-gradient(ellipse at 50% 38%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.46) 58%, rgba(0,0,0,.72) 100%),
-      linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.46));
+      radial-gradient(ellipse at 50% 38%, rgba(0,0,0,.24) 0%, rgba(0,0,0,.48) 58%, rgba(0,0,0,.74) 100%),
+      linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.50));
   }
-
   .page{
     position:relative;z-index:2;
-    min-height:100vh;
-    max-width:920px;
-    margin:0 auto;
-    padding:28px 20px 48px;
-    display:flex;
-    flex-direction:column;
+    min-height:100vh;max-width:1040px;margin:0 auto;
+    padding:24px 20px 48px;display:flex;flex-direction:column;
   }
-
-  .topbar{
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .brand{
-    display:flex;align-items:center;gap:10px;
-    font-weight:600;letter-spacing:3px;font-size:14px;color:#fff;
-  }
+  .topbar{display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:3px;font-size:14px;color:#fff;}
   .brand svg{width:26px;height:26px;filter:drop-shadow(0 0 8px rgba(34,211,238,.5));}
-
   .back{
     font-size:13px;letter-spacing:1px;color:rgba(255,255,255,.85);
-    text-decoration:none;
-    border:1px solid rgba(255,255,255,.30);
-    padding:7px 16px;border-radius:999px;
-    background:rgba(10,14,22,.40);
-    backdrop-filter:blur(8px);
-    transition:all .25s ease;
+    text-decoration:none;border:1px solid rgba(255,255,255,.30);
+    padding:7px 16px;border-radius:999px;background:rgba(10,14,22,.45);
+    backdrop-filter:blur(8px);transition:all .25s ease;
   }
-  .back:hover{
-    border-color:rgba(126,240,255,.85);
-    background:rgba(34,211,238,.16);
-    color:#fff;
-  }
+  .back:hover{border-color:rgba(126,240,255,.85);background:rgba(34,211,238,.16);color:#fff;}
 
-  .hero{
-    margin-top:56px;
-    text-align:center;
-  }
-  .eyebrow{
-    font-size:11px;letter-spacing:.32em;color:rgba(126,240,255,.82);
-    text-transform:uppercase;
-  }
+  .hero{margin-top:46px;text-align:center;}
+  .eyebrow{font-size:11px;letter-spacing:.32em;color:rgba(126,240,255,.85);text-transform:uppercase;}
   .hero h1{
-    margin-top:12px;
-    font-size:clamp(30px, 6.5vw, 50px);
-    font-weight:600;
-    letter-spacing:8px;
-    text-indent:8px;
-    line-height:1.2;
-    color:#fff;
+    margin-top:10px;font-size:clamp(30px, 6vw, 48px);font-weight:600;
+    letter-spacing:8px;text-indent:8px;line-height:1.2;color:#fff;
     text-shadow:0 0 26px rgba(34,211,238,.32), 0 3px 16px rgba(0,0,0,.65);
   }
   .divider{
-    margin:22px auto 0;
-    width:120px;height:1px;
+    margin:20px auto 0;width:120px;height:1px;
     background:linear-gradient(90deg, transparent, rgba(126,240,255,.85), transparent);
   }
 
-  /* 三个室的胶囊切换按钮 */
-  .tabs{
-    display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
-    margin-top:34px;
-  }
+  .tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
   .tab{
-    min-width:116px;
-    padding:9px 24px;
-    font-size:13px;
-    letter-spacing:2px;
-    color:rgba(255,255,255,.86);
-    cursor:pointer;
-    border-radius:999px;
-    border:1px solid rgba(255,255,255,.30);
-    background:rgba(10,14,22,.40);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
-    transition:all .25s ease;
-    -webkit-tap-highlight-color:transparent;
+    min-width:116px;padding:9px 24px;font-size:13px;letter-spacing:2px;
+    color:rgba(255,255,255,.86);cursor:pointer;border-radius:999px;
+    border:1px solid rgba(255,255,255,.30);background:rgba(10,14,22,.42);
+    backdrop-filter:blur(8px);transition:all .25s ease;
   }
-  .tab:hover{
-    border-color:rgba(126,240,255,.75);
-    background:rgba(34,211,238,.14);
-    color:#fff;
-  }
+  .tab:hover{border-color:rgba(126,240,255,.75);background:rgba(34,211,238,.14);color:#fff;}
   .tab.active{
-    color:#04121a;
-    border-color:transparent;
+    color:#04121a;border-color:transparent;
     background:linear-gradient(135deg,#7ef0ff,#22d3ee 48%,#4f7cff);
     box-shadow:0 0 0 1px rgba(126,240,255,.55), 0 8px 24px rgba(34,211,238,.32);
   }
 
-  /* 设备卡片 */
+  .room-summary{
+    margin-top:18px;text-align:center;
+    font-size:12.5px;letter-spacing:1px;color:var(--muted);
+  }
+
   .device-list{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:14px;
-    margin-top:30px;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:14px;margin-top:20px;
   }
   .device-card{
-    display:block;
-    text-decoration:none;
-    color:inherit;
-    border-radius:14px;
-    border:1px solid rgba(126,240,255,.22);
-    background:rgba(10,16,26,.58);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    padding:18px 20px;
-    transition:all .25s ease;
-    position:relative;
-    overflow:hidden;
+    display:block;text-decoration:none;color:inherit;
+    border-radius:14px;border:1px solid var(--line);
+    background:rgba(10,16,26,.60);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    padding:18px 18px 16px;transition:all .25s ease;
+    position:relative;overflow:hidden;
   }
   .device-card::before{
-    content:"";
-    position:absolute;top:0;left:0;width:100%;height:1px;
-    background:linear-gradient(90deg, transparent, rgba(126,240,255,.45), transparent);
+    content:"";position:absolute;top:0;left:0;width:100%;height:1px;
+    background:linear-gradient(90deg, transparent, rgba(126,240,255,.5), transparent);
   }
   .device-card:hover{
-    transform:translateY(-3px);
-    border-color:rgba(126,240,255,.65);
+    transform:translateY(-3px);border-color:rgba(126,240,255,.65);
     box-shadow:0 12px 32px rgba(34,211,238,.16);
   }
-
-  .dc-head{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-  }
-  .dc-name{
-    font-size:16px;font-weight:600;letter-spacing:1px;color:#fff;
-  }
+  .dc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .dc-name{font-size:16px;font-weight:600;letter-spacing:.8px;color:#fff;}
   .badge{
-    flex-shrink:0;
-    font-size:11px;
-    padding:3px 10px;
-    border-radius:999px;
-    letter-spacing:1px;
-    border:1px solid transparent;
+    flex-shrink:0;font-size:11px;padding:3px 10px;border-radius:999px;
+    letter-spacing:1px;border:1px solid transparent;
   }
-  .badge.run{
-    border-color:rgba(34,211,238,.5);
-    background:rgba(34,211,238,.14);
-    color:#9fe8ff;
-  }
-  .badge.standby{
-    border-color:rgba(250,204,21,.5);
-    background:rgba(250,204,21,.14);
-    color:#fde68a;
-  }
-  .badge.maintain{
-    border-color:rgba(148,163,184,.5);
-    background:rgba(148,163,184,.14);
-    color:#cbd5e1;
-  }
+  .badge.run{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.14);color:#9fe8ff;}
+  .badge.standby{border-color:rgba(250,204,21,.5);background:rgba(250,204,21,.14);color:#fde68a;}
+  .badge.maintain{border-color:rgba(148,163,184,.5);background:rgba(148,163,184,.14);color:#cbd5e1;}
 
-  .dc-meta{
+  .param-grid{
     margin-top:12px;
-    display:flex;
-    flex-direction:column;
-    gap:6px;
-    font-size:13px;
-    letter-spacing:.5px;
-    color:var(--muted);
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:7px 12px;
+    font-size:12.5px;
   }
-  .dc-meta span b{
-    font-weight:400;
-    color:rgba(126,240,255,.82);
+  .param-item{
+    display:flex;justify-content:space-between;gap:8px;
+    border-bottom:1px dashed rgba(126,240,255,.10);
+    padding-bottom:4px;
+  }
+  .param-item .k{color:rgba(160,195,220,.72);flex-shrink:0;}
+  .param-item .v{color:rgba(235,247,255,.92);text-align:right;word-break:break-word;}
+
+  .dc-foot{
+    margin-top:12px;padding-top:10px;
+    border-top:1px solid rgba(126,240,255,.12);
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:12px;color:rgba(126,240,255,.85);
   }
 
-  .actions{
-    margin-top:34px;
-    display:flex;
-    justify-content:center;
-    gap:12px;
-  }
+  .actions{margin-top:32px;display:flex;justify-content:center;gap:12px;}
   .pill{
     display:inline-flex;align-items:center;justify-content:center;
-    min-width:112px;padding:9px 24px;
-    font-size:13px;letter-spacing:2px;
-    color:rgba(255,255,255,.9);
-    text-decoration:none;
-    border-radius:999px;
-    border:1px solid rgba(255,255,255,.34);
-    background:rgba(10,14,22,.40);
-    backdrop-filter:blur(8px);
-    transition:all .25s ease;
+    min-width:112px;padding:9px 24px;font-size:13px;letter-spacing:2px;
+    color:rgba(255,255,255,.9);text-decoration:none;border-radius:999px;
+    border:1px solid rgba(255,255,255,.34);background:rgba(10,14,22,.45);
+    backdrop-filter:blur(8px);transition:all .25s ease;
   }
-  .pill:hover{
-    border-color:rgba(126,240,255,.85);
-    background:rgba(34,211,238,.16);
-    color:#fff;
-    transform:translateY(-2px);
-    box-shadow:0 8px 24px rgba(34,211,238,.22);
-  }
+  .pill:hover{border-color:rgba(126,240,255,.85);background:rgba(34,211,238,.16);color:#fff;}
 
   .foot{
-    margin-top:auto;
-    padding-top:44px;
-    text-align:center;
-    font-size:12px;
-    letter-spacing:2px;
-    color:rgba(200,220,240,.45);
+    margin-top:auto;padding-top:40px;text-align:center;
+    font-size:12px;letter-spacing:2px;color:rgba(200,220,240,.45);
   }
 
-  @media (max-width:480px){
+  @media (max-width:560px){
     .tabs{flex-direction:column;align-items:stretch;}
     .tab{width:100%;}
+    .param-grid{grid-template-columns:1fr;}
     .hero h1{letter-spacing:5px;text-indent:5px;}
   }
 </style>
@@ -276,6 +187,7 @@
       <button class="tab" data-room="transformer">变压器室</button>
     </div>
 
+    <div class="room-summary" id="roomSummary"></div>
     <div id="deviceList" class="device-list"></div>
 
     <div class="actions">
@@ -290,50 +202,206 @@
 const rooms = {
   high: {
     name: "高压室",
+    summary: "10kV 高压配电系统 · 共 7 面开关柜",
     devices: [
-      { name: "高压进线柜",   model: "KYN28A-12", id: "EC-HV-001", date: "2024-05-18", status: "运行中", statusType: "run" },
-      { name: "PT柜",         model: "KYN28A-12", id: "EC-HV-002", date: "2024-05-18", status: "运行中", statusType: "run" },
-      { name: "计量柜",       model: "KYN28A-12", id: "EC-HV-003", date: "2024-05-18", status: "运行中", statusType: "run" },
-      { name: "母联柜",       model: "KYN28A-12", id: "EC-HV-004", date: "2024-05-18", status: "运行中", statusType: "run" },
-      { name: "高压出线柜 1", model: "KYN28A-12", id: "EC-HV-005", date: "2024-05-20", status: "运行中", statusType: "run" },
-      { name: "高压出线柜 2", model: "KYN28A-12", id: "EC-HV-006", date: "2024-05-20", status: "运行中", statusType: "run" },
-      { name: "隔离柜",       model: "KYN28A-12", id: "EC-HV-007", date: "2024-05-20", status: "待机",   statusType: "standby" }
+      {
+        name: "高压进线柜", model: "KYN28A-12", id: "EC-HV-001", type: "进线开关柜",
+        ratedVoltage: "12 kV", ratedCurrent: "630 A", frequency: "50 Hz",
+        breakingCurrent: "31.5 kA", shortTime: "31.5 kA / 4 s", peakCurrent: "80 kA",
+        insulation: "工频 42 kV / 冲击 75 kV", ctRatio: "630/5 A", ip: "IP4X",
+        dimensions: "800×1500×2300 mm", weight: "约 860 kg",
+        factoryDate: "2024-05-18", installDate: "2024-06-30",
+        location: "1号高压配电室 A排01位", status: "运行中", statusType: "run",
+        manufacturer: "能源魔方电气设备有限公司"
+      },
+      {
+        name: "PT柜（电压互感器柜）", model: "KYN28A-12", id: "EC-HV-002", type: "电压互感器柜",
+        ratedVoltage: "12 kV", ratedCurrent: "630 A", frequency: "50 Hz",
+        breakingCurrent: "—（隔离/熔断保护）", shortTime: "20 kA / 4 s", peakCurrent: "50 kA",
+        insulation: "工频 42 kV / 冲击 75 kV", ctRatio: "PT 10/0.1/0.1 kV", ip: "IP4X",
+        dimensions: "800×1500×2300 mm", weight: "约 620 kg",
+        factoryDate: "2024-05-18", installDate: "2024-06-30",
+        location: "1号高压配电室 A排02位", status: "运行中", statusType: "run",
+        manufacturer: "能源魔方电气设备有限公司"
+      },
+      {
+        name: "计量柜", model: "KYN28A-12", id: "EC-HV-003", type: "电能计量柜",
+        ratedVoltage: "12 kV", ratedCurrent: "630 A", frequency: "50 Hz",
+        breakingCurrent: "—（计量隔离）", shortTime: "20 kA / 4 s", peakCurrent: "50 kA",
+        insulation: "工频 42 kV / 冲击 75 kV", ctRatio: "0.2S 级 500/5 A", ip: "IP4X",
+        dimensions: "800×1500×2300 mm", weight: "约 580 kg",
+        factoryDate: "2024-05-18", installDate: "2024-06-30",
+        location: "1号高压配电室 A排03位", status: "运行中", statusType: "run",
+        manufacturer: "能源魔方电气设备有限公司"
+      },
+      {
+        name: "母联柜", model: "KYN28A-12", id: "EC-HV-004", type: "母线联络柜",
+        ratedVoltage: "12 kV", ratedCurrent: "1250 A", frequency: "50 Hz",
+        breakingCurrent: "31.5 kA", shortTime: "31.5 kA / 4 s", peakCurrent: "80 kA",
+        insulation: "工频 42 kV / 冲击 75 kV", ctRatio: "1250/5 A", ip: "IP4X",
+        dimensions: "1000×1500×2300 mm", weight: "约 1020 kg",
+        factoryDate: "2024-05-18", installDate: "2024-06-30",
+        location: "1号高压配电室 A排04位", status: "待机", statusType: "standby",
+        manufacturer: "能源魔方电气设备有限公司"
+      },
+      {
+        name: "高压出线柜 1", model: "KYN28A-12", id: "EC-HV-005", type: "馈线开关柜",
+        ratedVoltage: "12 kV", ratedCurrent: "630 A", frequency: "50 Hz",
+        breakingCurrent: "31.5 kA", shortTime: "31.5 kA / 4 s", peakCurrent: "80 kA",
+        insulation: "工频 42 kV / 冲击 75 kV", ctRatio: "600/5 A", ip: "IP4X",
+        dimensions: "800×1500×2300 mm", weight: "约 840 kg",
+        factoryDate: "2024-05-20", installDate: "2024-06-30",
+        location: "1号高压配电室 B排01位", status: "运行中", statusType: "run",
+        manufacturer: "能源魔方电气设备有限公司"
+      },
+      {
+        name: "高压出线柜 2", model: "KYN28A-12", id: "EC-HV-006", type: "馈线开关柜",
+        ratedVoltage: "12 kV", ratedCurrent: "630 A", frequency: "50 Hz",
+        breakingCurrent: "31.5 kA", shortTime: "31.5 kA / 4 s", peakCurrent: "80 kA",
+        insulation: "工频 42 kV / 冲击 75 kV", ctRatio: "600/5 A", ip: "IP4X",
+        dimensions: "800×1500×2300 mm", weight: "约 840 kg",
+        factoryDate: "2024-05-20", installDate: "2024-06-30",
+        location: "1号高压配电室 B排02位", status: "运行中", statusType: "run",
+        manufacturer: "能源魔方电气设备有限公司"
+      },
+      {
+        name: "隔离柜", model: "KYN28A-12", id: "EC-HV-007", type: "隔离柜",
+        ratedVoltage: "12 kV", ratedCurrent: "630 A", frequency: "50 Hz",
+        breakingCurrent: "—", shortTime: "20 kA / 4 s", peakCurrent: "50 kA",
+        insulation: "工频 42 kV / 冲击 75 kV", ctRatio: "—", ip: "IP4X",
+        dimensions: "800×1500×2300 mm", weight: "约 520 kg",
+        factoryDate: "2024-05-20", installDate: "2024-06-30",
+        location: "1号高压配电室 B排03位", status: "待机", statusType: "standby",
+        manufacturer: "能源魔方电气设备有限公司"
+      }
     ]
   },
+
   low: {
     name: "低压室",
+    summary: "0.4kV 低压配电系统 · 共 5 面配电柜",
     devices: [
-      { name: "低压进线柜",   model: "GGD-0.4",  id: "EC-LV-001", date: "2024-06-02", status: "运行中", statusType: "run" },
-      { name: "电容补偿柜",   model: "GGD-0.4",  id: "EC-LV-002", date: "2024-06-02", status: "运行中", statusType: "run" },
-      { name: "低压馈电柜 1", model: "GGD-0.4",  id: "EC-LV-003", date: "2024-06-02", status: "运行中", statusType: "run" },
-      { name: "低压馈电柜 2", model: "GGD-0.4",  id: "EC-LV-004", date: "2024-06-02", status: "运行中", statusType: "run" },
-      { name: "母联柜",       model: "GGD-0.4",  id: "EC-LV-005", date: "2024-06-03", status: "待机",   statusType: "standby" }
+      {
+        name: "低压进线柜", model: "GGD-0.4", id: "EC-LV-001", type: "低压总进线柜",
+        ratedVoltage: "0.4 kV", ratedCurrent: "2500 A", frequency: "50 Hz",
+        breakingCurrent: "50 kA", shortTime: "50 kA / 1 s", peakCurrent: "105 kA",
+        insulation: "工频 2.5 kV", ctRatio: "2500/5 A", ip: "IP30",
+        dimensions: "1000×600×2200 mm", weight: "约 480 kg",
+        factoryDate: "2024-06-02", installDate: "2024-07-15",
+        location: "低压配电室 1排01位", status: "运行中", statusType: "run",
+        manufacturer: "能源魔方电气设备有限公司"
+      },
+      {
+        name: "电容补偿柜", model: "GGJ-0.4", id: "EC-LV-002", type: "无功补偿柜",
+        ratedVoltage: "0.4 kV", ratedCurrent: "600 A", frequency: "50 Hz",
+        breakingCurrent: "—", shortTime: "30 kA / 1 s", peakCurrent: "63 kA",
+        insulation: "工频 2.5 kV", ctRatio: "600/5 A", ip: "IP30",
+        dimensions: "1000×600×2200 mm", weight: "约 520 kg（含电容组）",
+        factoryDate: "2024-06-02", installDate: "2024-07-15",
+        location: "低压配电室 1排02位", status: "运行中", statusType: "run",
+        manufacturer: "能源魔方电气设备有限公司"
+      },
+      {
+        name: "低压馈电柜 1", model: "GGD-0.4", id: "EC-LV-003", type: "低压馈线柜",
+        ratedVoltage: "0.4 kV", ratedCurrent: "1000 A", frequency: "50 Hz",
+        breakingCurrent: "35 kA", shortTime: "35 kA / 1 s", peakCurrent: "73.5 kA",
+        insulation: "工频 2.5 kV", ctRatio: "1000/5 A", ip: "IP30",
+        dimensions: "800×600×2200 mm", weight: "约 390 kg",
+        factoryDate: "2024-06-02", installDate: "2024-07-15",
+        location: "低压配电室 1排03位", status: "运行中", statusType: "run",
+        manufacturer: "能源魔方电气设备有限公司"
+      },
+      {
+        name: "低压馈电柜 2", model: "GGD-0.4", id: "EC-LV-004", type: "低压馈线柜",
+        ratedVoltage: "0.4 kV", ratedCurrent: "1000 A", frequency: "50 Hz",
+        breakingCurrent: "35 kA", shortTime: "35 kA / 1 s", peakCurrent: "73.5 kA",
+        insulation: "工频 2.5 kV", ctRatio: "1000/5 A", ip: "IP30",
+        dimensions: "800×600×2200 mm", weight: "约 390 kg",
+        factoryDate: "2024-06-02", installDate: "2024-07-15",
+        location: "低压配电室 1排04位", status: "运行中", statusType: "run",
+        manufacturer: "能源魔方电气设备有限公司"
+      },
+      {
+        name: "低压母联柜", model: "GGD-0.4", id: "EC-LV-005", type: "母线联络柜",
+        ratedVoltage: "0.4 kV", ratedCurrent: "2000 A", frequency: "50 Hz",
+        breakingCurrent: "50 kA", shortTime: "50 kA / 1 s", peakCurrent: "105 kA",
+        insulation: "工频 2.5 kV", ctRatio: "2000/5 A", ip: "IP30",
+        dimensions: "800×600×2200 mm", weight: "约 420 kg",
+        factoryDate: "2024-06-03", installDate: "2024-07-15",
+        location: "低压配电室 1排05位", status: "待机", statusType: "standby",
+        manufacturer: "能源魔方电气设备有限公司"
+      }
     ]
   },
+
   transformer: {
     name: "变压器室",
+    summary: "10kV / 0.4kV 干式变压器及温控系统 · 共 3 台设备",
     devices: [
-      { name: "干式变压器 1#", model: "SCB13-1250/10", id: "EC-TR-001", date: "2024-04-15", status: "运行中", statusType: "run" },
-      { name: "干式变压器 2#", model: "SCB13-1250/10", id: "EC-TR-002", date: "2024-04-15", status: "运行中", statusType: "run" },
-      { name: "温控装置",       model: "BWDK-3208",    id: "EC-TR-003", date: "2024-04-15", status: "运行中", statusType: "run" }
+      {
+        name: "干式变压器 1#", model: "SCB13-1250/10", id: "EC-TR-001", type: "环氧树脂浇注干式变压器",
+        ratedVoltage: "10 / 0.4 kV", ratedCurrent: "72.2 / 1804 A", frequency: "50 Hz",
+        breakingCurrent: "—", shortTime: "—", peakCurrent: "—",
+        insulation: "F级绝缘 / 工频 35 kV", ctRatio: "—", ip: "IP20（户内）",
+        dimensions: "1900×1250×1750 mm", weight: "约 2850 kg",
+        factoryDate: "2024-04-15", installDate: "2024-07-01",
+        location: "变压器室 1#位", status: "运行中", statusType: "run",
+        manufacturer: "能源魔方电气设备有限公司"
+      },
+      {
+        name: "干式变压器 2#", model: "SCB13-1250/10", id: "EC-TR-002", type: "环氧树脂浇注干式变压器",
+        ratedVoltage: "10 / 0.4 kV", ratedCurrent: "72.2 / 1804 A", frequency: "50 Hz",
+        breakingCurrent: "—", shortTime: "—", peakCurrent: "—",
+        insulation: "F级绝缘 / 工频 35 kV", ctRatio: "—", ip: "IP20（户内）",
+        dimensions: "1900×1250×1750 mm", weight: "约 2850 kg",
+        factoryDate: "2024-04-15", installDate: "2024-07-01",
+        location: "变压器室 2#位", status: "运行中", statusType: "run",
+        manufacturer: "能源魔方电气设备有限公司"
+      },
+      {
+        name: "干变温控装置", model: "BWDK-3208", id: "EC-TR-003", type: "变压器温度控制器",
+        ratedVoltage: "AC 220 V", ratedCurrent: "5 A", frequency: "50 Hz",
+        breakingCurrent: "—", shortTime: "—", peakCurrent: "—",
+        insulation: "工频 2 kV", ctRatio: "PT100 三路测温", ip: "IP54",
+        dimensions: "260×180×90 mm", weight: "约 1.8 kg",
+        factoryDate: "2024-04-15", installDate: "2024-07-01",
+        location: "变压器室 2#变本体侧", status: "运行中", statusType: "run",
+        manufacturer: "能源魔方电气设备有限公司"
+      }
     ]
   }
 };
 
 const listEl = document.getElementById("deviceList");
+const summaryEl = document.getElementById("roomSummary");
 
 function renderRoom(key) {
   const room = rooms[key];
+  summaryEl.textContent = room.summary;
+
   listEl.innerHTML = room.devices.map(d => `
-    <a class="device-card" href="nameplate.html">
+    <a class="device-card" href="nameplate.html?id=${encodeURIComponent(d.id)}">
       <div class="dc-head">
         <span class="dc-name">${escapeHtml(d.name)}</span>
         <span class="badge ${d.statusType}">${escapeHtml(d.status)}</span>
       </div>
-      <div class="dc-meta">
-        <span><b>型号：</b>${escapeHtml(d.model)}</span>
-        <span><b>编号：</b>${escapeHtml(d.id)}</span>
-        <span><b>出厂：</b>${escapeHtml(d.date)}</span>
+
+      <div class="param-grid">
+        <div class="param-item"><span class="k">型号</span><span class="v">${escapeHtml(d.model)}</span></div>
+        <div class="param-item"><span class="k">编号</span><span class="v">${escapeHtml(d.id)}</span></div>
+        <div class="param-item"><span class="k">额定电压</span><span class="v">${escapeHtml(d.ratedVoltage)}</span></div>
+        <div class="param-item"><span class="k">额定电流/容量</span><span class="v">${escapeHtml(d.ratedCurrent)}</span></div>
+        <div class="param-item"><span class="k">开断/短时耐受</span><span class="v">${escapeHtml(d.breakingCurrent)}</span></div>
+        <div class="param-item"><span class="k">绝缘/防护</span><span class="v">${escapeHtml(d.insulation)} · ${escapeHtml(d.ip)}</span></div>
+        <div class="param-item"><span class="k">外形尺寸</span><span class="v">${escapeHtml(d.dimensions)}</span></div>
+        <div class="param-item"><span class="k">重量</span><span class="v">${escapeHtml(d.weight)}</span></div>
+        <div class="param-item"><span class="k">出厂日期</span><span class="v">${escapeHtml(d.factoryDate)}</span></div>
+        <div class="param-item"><span class="k">投运日期</span><span class="v">${escapeHtml(d.installDate)}</span></div>
+      </div>
+
+      <div class="dc-foot">
+        <span>${escapeHtml(d.location)}</span>
+        <span>查看完整铭牌 →</span>
       </div>
     </a>
   `).join("");
