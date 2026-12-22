@@ -3,134 +3,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>高压进线开关柜 · 能源魔方</title>
+<title>设备铭牌 · 能源魔方</title>
 <style>
   :root{
-    --bg:#04070e;
     --cyan:#22d3ee;
     --blue:#4f7cff;
-    --text:#e6f1ff;
-    --muted:#8ea3bf;
-    --line:rgba(34,211,238,.22);
+    --text:#f4f8ff;
+    --muted:rgba(230,241,255,.75);
+    --line:rgba(126,240,255,.22);
+    --bg-image: url('images/bg-grid.svg');
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
-    background:var(--bg);color:var(--text);min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-    padding:0 0 40px;
+    background:#05080f;color:var(--text);
+    -webkit-font-smoothing:antialiased;line-height:1.6;
+  }
+  .bg-layer{
+    position:fixed;inset:0;z-index:0;
+    background-color:#05080f;
+    background-image:var(--bg-image), radial-gradient(ellipse at 50% 25%, #0d1b2e 0%, #05080f 75%);
+    background-size:cover, cover;
+    background-position:center, center;
+    background-repeat:no-repeat, no-repeat;
+  }
+  .bg-mask{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(ellipse at 50% 35%, rgba(0,0,0,.24) 0%, rgba(0,0,0,.48) 58%, rgba(0,0,0,.74) 100%),
+      linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.50));
   }
 
-  /* 背景 */
-  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
-  .bg-grid{
-    position:absolute;inset:0;
-    background-image:
-      linear-gradient(rgba(34,211,238,.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(34,211,238,.06) 1px, transparent 1px);
-    background-size:48px 48px;
-    mask-image:radial-gradient(ellipse 85% 55% at 50% 25%, #000 20%, transparent 100%);
-    -webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 25%, #000 20%, transparent 100%);
-  }
-  .bg-glow{
-    position:absolute;left:50%;top:8%;width:900px;height:900px;
-    transform:translate(-50%,-50%);
-    background:radial-gradient(circle, rgba(34,211,238,.13) 0%, rgba(79,124,255,.08) 40%, transparent 70%);
-  }
-  .bg-vignette{
-    position:absolute;inset:0;
-    background:radial-gradient(ellipse at 50% 25%, transparent 20%, rgba(4,7,14,.82) 80%, #04070e 100%);
+  .page{
+    position:relative;z-index:2;
+    max-width:1120px;margin:0 auto;
+    padding:24px 20px 56px;
   }
 
-  .page{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 20px;}
-
-  /* 顶栏 */
   .topbar{
     display:flex;align-items:center;justify-content:space-between;
-    padding:20px 0 8px;
+    padding:4px 0 14px;
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(180deg, rgba(5,8,15,.94) 0%, rgba(5,8,15,.72) 70%, transparent 100%);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
   }
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.05em;font-size:15px;}
-  .brand svg{width:28px;height:28px;filter:drop-shadow(0 0 8px rgba(34,211,238,.5));}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:3px;font-size:14px;color:#fff;}
+  .brand svg{width:26px;height:26px;filter:drop-shadow(0 0 8px rgba(34,211,238,.5));}
   .back{
-    font-size:13px;color:var(--muted);text-decoration:none;
-    border:1px solid var(--line);padding:7px 14px;border-radius:999px;
-    background:rgba(34,211,238,.05);
+    font-size:13px;letter-spacing:1px;color:rgba(255,255,255,.85);
+    text-decoration:none;border:1px solid rgba(255,255,255,.30);
+    padding:7px 16px;border-radius:999px;background:rgba(10,14,22,.45);
+    backdrop-filter:blur(8px);transition:all .25s ease;
   }
-  .back:hover{color:#fff;border-color:rgba(34,211,238,.6);}
+  .back:hover{border-color:rgba(126,240,255,.85);background:rgba(34,211,238,.16);color:#fff;}
 
-  /* 设备标题卡 */
+  .layout{
+    display:grid;
+    grid-template-columns:320px minmax(0, 1fr);
+    gap:18px;
+    align-items:start;
+    margin-top:10px;
+  }
+
+  /* 左侧柜子简笔画 */
+  .cabinet-panel{
+    position:sticky;top:86px;
+    padding:16px 16px 18px;
+    border-radius:16px;
+    border:1px solid var(--line);
+    background:rgba(10,16,26,.62);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 10px 36px rgba(0,0,0,.32);
+    animation:cabinetEnter .9s cubic-bezier(.22,1,.36,1) both;
+    overflow:hidden;
+  }
+  .cabinet-panel::before{
+    content:"";
+    position:absolute;left:0;top:0;width:2px;height:100%;
+    background:linear-gradient(180deg, transparent, rgba(126,240,255,.8), transparent);
+  }
+  @keyframes cabinetEnter{
+    0%{opacity:0;transform:translateX(-42px) scale(.96);}
+    60%{opacity:1;}
+    100%{opacity:1;transform:translateX(0) scale(1);}
+  }
+
+  .panel-label{
+    font-size:11px;letter-spacing:.22em;color:rgba(126,240,255,.82);
+    text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;
+  }
+  .panel-label::after{
+    content:"";flex:1;height:1px;
+    background:linear-gradient(90deg, rgba(126,240,255,.35), transparent);
+  }
+
+  .cabinet-stage{
+    margin-top:12px;
+    padding:4px 2px;
+  }
+  .cabinet-stage svg{
+    width:100%;height:auto;display:block;
+    filter:drop-shadow(0 0 14px rgba(34,211,238,.22));
+  }
+  .cabinet-stage svg path,
+  .cabinet-stage svg line,
+  .cabinet-stage svg polyline,
+  .cabinet-stage svg polygon,
+  .cabinet-stage svg rect,
+  .cabinet-stage svg circle,
+  .cabinet-stage svg ellipse{
+    stroke-dasharray:1200;
+    stroke-dashoffset:1200;
+    animation:drawSketch 1.35s ease .18s forwards;
+  }
+  @keyframes drawSketch{
+    to{stroke-dashoffset:0;}
+  }
+
+  .cabinet-meta{
+    margin-top:6px;
+    padding-top:12px;
+    border-top:1px solid rgba(126,240,255,.14);
+  }
+  .cm-name{font-size:16px;font-weight:600;letter-spacing:1px;color:#fff;}
+  .cm-sub{
+    margin-top:4px;font-size:12px;letter-spacing:.4px;color:rgba(180,210,230,.75);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .cm-tags{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;
+  }
+  .cm-room{
+    font-size:11.5px;padding:3px 10px;border-radius:999px;
+    color:rgba(210,235,255,.82);
+    border:1px solid rgba(126,240,255,.24);
+    background:rgba(34,211,238,.06);
+  }
+
+  .badge{
+    flex-shrink:0;font-size:11px;padding:3px 10px;border-radius:999px;
+    letter-spacing:1px;border:1px solid transparent;
+  }
+  .badge.run{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.14);color:#9fe8ff;}
+  .badge.standby{border-color:rgba(250,204,21,.5);background:rgba(250,204,21,.14);color:#fde68a;}
+  .badge.maintain{border-color:rgba(148,163,184,.5);background:rgba(148,163,184,.14);color:#cbd5e1;}
+
+  /* 右侧信息 */
+  .info-col{display:flex;flex-direction:column;gap:14px;min-width:0;}
+
   .device-head{
-    margin-top:22px;padding:24px;
-    border:1px solid var(--line);border-radius:16px;
-    background:linear-gradient(160deg, rgba(34,211,238,.10), rgba(79,124,255,.05) 60%, rgba(4,7,14,.2));
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    padding:20px 22px;border-radius:16px;
+    border:1px solid var(--line);background:rgba(10,16,26,.60);
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 36px rgba(0,0,0,.30);
+    position:relative;overflow:hidden;
   }
-  .device-head .eyebrow{
-    font-size:12px;letter-spacing:.18em;color:#7fdff5;text-transform:uppercase;
+  .device-head::before{
+    content:"";position:absolute;top:0;left:0;width:100%;height:1px;
+    background:linear-gradient(90deg, transparent, rgba(126,240,255,.55), transparent);
   }
+  .eyebrow{font-size:11px;letter-spacing:.3em;color:rgba(126,240,255,.85);text-transform:uppercase;}
   .device-head h1{
-    margin-top:8px;font-size:clamp(22px,5vw,32px);letter-spacing:.04em;line-height:1.25;
+    margin-top:8px;font-size:clamp(22px, 4vw, 30px);font-weight:600;
+    letter-spacing:2px;line-height:1.25;color:#fff;
+    text-shadow:0 0 22px rgba(34,211,238,.26);
   }
   .device-head .sn{
-    margin-top:10px;font-size:14px;color:var(--muted);
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;
+    margin-top:8px;font-size:12.5px;color:var(--muted);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.4px;
   }
-  .status{
-    display:inline-flex;align-items:center;gap:7px;
-    margin-top:16px;padding:6px 14px;border-radius:999px;
-    font-size:13px;border:1px solid rgba(34,211,238,.4);
-    background:rgba(34,211,238,.10);color:#9fe8ff;
-  }
-  .status i{
-    width:7px;height:7px;border-radius:50%;background:var(--cyan);
-    box-shadow:0 0 8px var(--cyan);
+  .device-head .status-line{
+    display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;
   }
 
-  /* 分组 */
-  .section-title{
-    margin:28px 0 12px;font-size:13px;letter-spacing:.16em;color:#7fdff5;
-    display:flex;align-items:center;gap:10px;
+  .info-block{
+    padding:18px 18px 16px;
+    border-radius:14px;
+    border:1px solid rgba(126,240,255,.18);
+    background:rgba(8,14,24,.60);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
   }
-  .section-title::after{
+  .block-title{
+    font-size:13px;letter-spacing:.16em;color:#9fe8ff;
+    display:flex;align-items:center;gap:9px;
+    margin-bottom:12px;
+  }
+  .block-title .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 8px rgba(34,211,238,.9);
+  }
+  .block-title::after{
     content:"";flex:1;height:1px;
-    background:linear-gradient(90deg, var(--line), transparent);
+    background:linear-gradient(90deg, rgba(126,240,255,.32), transparent);
   }
-  .grid{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;
+
+  .param-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));
+    gap:8px;
   }
   .cell{
-    border:1px solid rgba(34,211,238,.14);border-radius:12px;
-    background:rgba(13,19,30,.72);padding:16px 18px;
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border:1px solid rgba(126,240,255,.14);
+    border-radius:10px;
+    background:rgba(12,20,34,.55);
+    padding:11px 12px;
+    min-width:0;
   }
-  .cell .k{font-size:12px;color:var(--muted);letter-spacing:.08em;}
+  .cell .k{
+    font-size:11px;color:rgba(160,195,220,.72);
+    letter-spacing:.4px;
+  }
   .cell .v{
-    margin-top:7px;font-size:16px;font-weight:600;line-height:1.45;
-    word-break:break-all;
+    margin-top:5px;font-size:13.5px;font-weight:600;
+    line-height:1.5;color:#eef8ff;
+    word-break:break-word;
   }
   .cell .v.mono{
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    letter-spacing:.04em;font-size:15px;
+    letter-spacing:.2px;font-size:13px;
   }
+
+  .empty{
+    margin-top:36px;padding:36px 22px;text-align:center;
+    border:1px dashed rgba(126,240,255,.3);border-radius:16px;
+    background:rgba(10,16,26,.6);
+  }
+  .empty h2{font-size:18px;margin-bottom:8px;}
+  .empty p{font-size:13.5px;color:var(--muted);}
+
+  .actions{
+    margin-top:28px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+  }
+  .pill{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:118px;padding:9px 24px;font-size:13px;letter-spacing:2px;
+    color:rgba(255,255,255,.9);text-decoration:none;border-radius:999px;
+    border:1px solid rgba(255,255,255,.34);background:rgba(10,14,22,.45);
+    backdrop-filter:blur(8px);transition:all .25s ease;
+  }
+  .pill:hover{border-color:rgba(126,240,255,.85);background:rgba(34,211,238,.16);color:#fff;}
 
   .foot{
-    margin-top:36px;text-align:center;font-size:12px;
-    color:rgba(142,163,191,.55);letter-spacing:.06em;
+    margin-top:30px;text-align:center;
+    font-size:12px;letter-spacing:2px;color:rgba(200,220,240,.45);
   }
 
-  @media (max-width:420px){
-    .grid{grid-template-columns:1fr;}
-    .device-head{padding:20px;}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;}
+    .cabinet-panel{position:relative;top:0;max-width:360px;margin:0 auto;width:100%;}
+  }
+  @media (max-width:520px){
+    .param-grid{grid-template-columns:1fr;}
+    .device-head{padding:18px 16px;}
   }
 </style>
 </head>
 <body>
 
-<div class="bg" aria-hidden="true">
-  <div class="bg-grid"></div>
-  <div class="bg-glow"></div>
-  <div class="bg-vignette"></div>
-</div>
+<div class="bg-layer" aria-hidden="true"></div>
+<div class="bg-mask" aria-hidden="true"></div>
 
 <div class="page">
   <header class="topbar">
@@ -142,92 +278,288 @@
       </svg>
       <span>能源魔方</span>
     </div>
-    <a class="back" href="index.html">返回首页</a>
+    <a class="back" href="devices.html">返回清单</a>
   </header>
 
   <main id="app"></main>
 
+  <div class="actions">
+    <a class="pill" href="devices.html">返回设备清单</a>
+    <a class="pill" href="index.html">返回首页</a>
+  </div>
+
   <footer class="foot">© 2026 能源魔方 · 设备信息一码直达</footer>
 </div>
 
+<script src="devices-data.js"></script>
 <script>
-/* ========= 设备铭牌数据 ========= */
-const device = {
-  name: "高压进线开关柜",
-  model: "KYN28A-12",
-  serial: "EC-2024-05-0173",
-  status: "运行中"
-};
-
-/* 分组字段配置：改这里即可增删字段或调整顺序 */
-const sections = [
-  {
-    title: "基本信息",
-    fields: [
-      { label: "产品名称", value: "高压进线开关柜" },
-      { label: "产品型号", value: "KYN28A-12", mono: true },
-      { label: "接线方案编号", value: "进线柜" },
-      { label: "制造商", value: "能源魔方电气设备有限公司" },
-      { label: "出厂序号", value: "EC-2024-05-0173", mono: true },
-      { label: "出厂日期", value: "2024-05-18" }
-    ]
-  },
-  {
-    title: "电气参数",
-    fields: [
-      { label: "额定电压", value: "12 kV" },
-      { label: "额定电流", value: "630 A" },
-      { label: "额定频率", value: "50 Hz" },
-      { label: "额定短路开断电流", value: "31.5 kA" },
-      { label: "额定短时耐受电流", value: "31.5 kA / 4 s" },
-      { label: "额定峰值耐受电流", value: "80 kA" },
-      { label: "主母线额定电流", value: "1250 A" }
-    ]
-  },
-  {
-    title: "绝缘与防护",
-    fields: [
-      { label: "额定绝缘水平", value: "工频 42 kV；雷电冲击 75 kV" },
-      { label: "防护等级", value: "IP4X" },
-      { label: "电流互感器变比", value: "630/5 A", mono: true }
-    ]
-  },
-  {
-    title: "运维信息",
-    fields: [
-      { label: "设备管理编号", value: "TMLK-PDS-21", mono: true },
-      { label: "安装地点", value: "1号高压配电室 A排" },
-      { label: "设备用途", value: "10 kV 电源进线二回" },
-      { label: "投运日期", value: "2024-06-30" }
-    ]
-  }
-];
-
 const app = document.getElementById("app");
+const DEVICES = window.DEVICES || [];
+const queryId = new URLSearchParams(location.search).get("id");
+const device = queryId ? DEVICES.find(d => d.id === queryId) : DEVICES[0];
 
-const sectionsHtml = sections.map(sec => {
-  const cells = sec.fields.map(f => `
-    <div class="cell">
-      <div class="k">${escapeHtml(f.label)}</div>
-      <div class="v${f.mono ? " mono" : ""}">${escapeHtml(f.value)}</div>
+if (!device) {
+  app.innerHTML = `
+    <div class="empty">
+      <h2>未找到该设备</h2>
+      <p>设备编号 ${escapeHtml(queryId || "—")} 暂无记录，请确认二维码是否有效，或返回设备清单重新选择。</p>
     </div>
-  `).join("");
-
-  return `
-    <div class="section-title">${escapeHtml(sec.title)}</div>
-    <section class="grid">${cells}</section>
   `;
-}).join("");
+} else {
+  renderDevice(device);
+}
 
-app.innerHTML = `
-  <section class="device-head">
-    <div class="eyebrow">Device Nameplate</div>
-    <h1>${escapeHtml(device.name)}</h1>
-    <div class="sn">设备型号：${escapeHtml(device.model)} · 出厂序号：${escapeHtml(device.serial)}</div>
-    <div class="status"><i></i>${escapeHtml(device.status)}</div>
-  </section>
-  ${sectionsHtml}
-`;
+function renderDevice(d) {
+  document.title = `${d.name} · 能源魔方`;
+
+  const sections = [
+    {
+      title: "基本信息",
+      fields: [
+        { label: "产品名称", value: d.name },
+        { label: "设备型号", value: d.model, mono: true },
+        { label: "设备类型", value: d.type },
+        { label: "所属区域", value: d.roomName },
+        { label: "设备编号", value: d.id, mono: true },
+        { label: "生产厂家", value: d.manufacturer }
+      ]
+    },
+    {
+      title: "电气参数",
+      fields: [
+        { label: "额定电压", value: d.ratedVoltage },
+        { label: "额定电流 / 容量", value: d.ratedCurrent },
+        { label: "额定频率", value: d.frequency },
+        { label: "额定短路开断电流", value: d.breakingCurrent },
+        { label: "短时耐受电流", value: d.shortTime },
+        { label: "峰值耐受电流", value: d.peakCurrent },
+        { label: "互感器变比 / 测温", value: d.ctRatio, mono: true }
+      ]
+    },
+    {
+      title: "绝缘、结构与防护",
+      fields: [
+        { label: "绝缘水平", value: d.insulation },
+        { label: "防护等级", value: d.ip, mono: true },
+        { label: "外形尺寸", value: d.dimensions, mono: true },
+        { label: "设备重量", value: d.weight }
+      ]
+    },
+    {
+      title: "制造与运维信息",
+      fields: [
+        { label: "出厂时间", value: d.factoryDate },
+        { label: "投运时间", value: d.installDate },
+        { label: "安装位置", value: d.location },
+        { label: "运行状态", value: d.status }
+      ]
+    }
+  ];
+
+  const sectionsHtml = sections.map(sec => {
+    const cells = sec.fields.map(f => `
+      <div class="cell">
+        <div class="k">${escapeHtml(f.label)}</div>
+        <div class="v${f.mono ? " mono" : ""}">${escapeHtml(f.value ?? "—")}</div>
+      </div>
+    `).join("");
+
+    return `
+      <section class="info-block">
+        <h2 class="block-title"><span class="dot"></span>${escapeHtml(sec.title)}</h2>
+        <div class="param-grid">${cells}</div>
+      </section>
+    `;
+  }).join("");
+
+  app.innerHTML = `
+    <div class="layout">
+      <aside class="cabinet-panel">
+        <div class="panel-label">Equipment Sketch · 设备简图</div>
+        <div class="cabinet-stage">${getSketchSvg(d.drawing)}</div>
+        <div class="cabinet-meta">
+          <div class="cm-name">${escapeHtml(d.name)}</div>
+          <div class="cm-sub">${escapeHtml(d.model)} · ${escapeHtml(d.id)}</div>
+          <div class="cm-tags">
+            <span class="badge ${d.statusType}">${escapeHtml(d.status)}</span>
+            <span class="cm-room">${escapeHtml(d.roomName)}</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="info-col">
+        <section class="device-head">
+          <div class="eyebrow">Device Nameplate</div>
+          <h1>${escapeHtml(d.name)}</h1>
+          <div class="sn">设备编号：${escapeHtml(d.id)} · 型号：${escapeHtml(d.model)}</div>
+          <div class="status-line">
+            <span class="badge ${d.statusType}">${escapeHtml(d.status)}</span>
+            <span class="cm-room">${escapeHtml(d.roomName)}</span>
+          </div>
+        </section>
+
+        ${sectionsHtml}
+      </div>
+    </div>
+  `;
+}
+
+/* ========== 左侧设备简笔画 SVG ========== */
+function getSketchSvg(type) {
+  if (type === "transformer") return transformerSvg();
+  if (type === "controller") return controllerSvg();
+  return cabinetSvg();
+}
+
+function cabinetSvg() {
+  return `
+  <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" aria-label="开关柜简笔画">
+    <g fill="none" stroke="#7fe7ff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <!-- 底座 -->
+      <rect x="50" y="378" width="220" height="14" rx="2" fill="rgba(34,211,238,.08)"/>
+      <!-- 透视顶面 -->
+      <polygon points="70,70 100,48 282,48 252,70" fill="rgba(126,240,255,.05)"/>
+      <!-- 透视右侧 -->
+      <polygon points="252,70 282,48 282,356 252,378" fill="rgba(126,240,255,.035)"/>
+      <!-- 正面柜体 -->
+      <rect x="70" y="70" width="182" height="308" rx="4" fill="rgba(126,240,255,.06)"/>
+      <!-- 顶部母线/端子 -->
+      <line x1="94" y1="48" x2="94" y2="30"/>
+      <circle cx="94" cy="26" r="4"/>
+      <line x1="164" y1="48" x2="164" y2="26"/>
+      <circle cx="164" cy="22" r="4"/>
+      <line x1="234" y1="48" x2="234" y2="30"/>
+      <circle cx="234" cy="26" r="4"/>
+      <!-- 上部仪表室 -->
+      <rect x="84" y="84" width="154" height="66" rx="3"/>
+      <rect x="96" y="96" width="52" height="30" rx="2" fill="rgba(34,211,238,.10)"/>
+      <circle cx="174" cy="104" r="6" fill="rgba(34,211,238,.20)"/>
+      <circle cx="196" cy="104" r="6"/>
+      <line x1="174" y1="120" x2="196" y2="120"/>
+      <line x1="96" y1="136" x2="212" y2="136"/>
+      <!-- 中部柜门 -->
+      <rect x="84" y="162" width="154" height="148" rx="3"/>
+      <rect x="100" y="178" width="72" height="18" rx="2"/>
+      <line x1="100" y1="188" x2="172" y2="188"/>
+      <rect x="220" y="220" width="6" height="30" rx="3" fill="rgba(34,211,238,.18)"/>
+      <circle cx="160" cy="250" r="12"/>
+      <line x1="160" y1="238" x2="160" y2="262"/>
+      <line x1="148" y1="250" x2="172" y2="250"/>
+      <!-- 下部通风百叶 -->
+      <rect x="84" y="322" width="154" height="40" rx="3"/>
+      <line x1="96" y1="332" x2="226" y2="332"/>
+      <line x1="96" y1="342" x2="226" y2="342"/>
+      <line x1="96" y1="352" x2="226" y2="352"/>
+      <!-- 侧面散热线 -->
+      <line x1="260" y1="110" x2="276" y2="96"/>
+      <line x1="260" y1="140" x2="276" y2="126"/>
+      <line x1="260" y1="170" x2="276" y2="156"/>
+      <line x1="260" y1="300" x2="276" y2="286"/>
+      <line x1="260" y1="330" x2="276" y2="316"/>
+      <!-- 底座螺栓 -->
+      <line x1="62" y1="385" x2="74" y2="385"/>
+      <line x1="246" y1="385" x2="258" y2="385"/>
+      <!-- 状态灯 -->
+      <circle cx="104" cy="106" r="3" fill="#22d3ee" stroke="none"/>
+    </g>
+  </svg>`;
+}
+
+function transformerSvg() {
+  return `
+  <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" aria-label="干式变压器简笔画">
+    <g fill="none" stroke="#7fe7ff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <!-- 底座 -->
+      <rect x="40" y="360" width="240" height="18" rx="2" fill="rgba(34,211,238,.08)"/>
+      <!-- 铁芯框架 -->
+      <rect x="78" y="92" width="164" height="256" rx="4" fill="rgba(126,240,255,.04)"/>
+      <rect x="92" y="108" width="136" height="224" rx="3"/>
+      <!-- 三相绕组 -->
+      <rect x="104" y="132" width="30" height="172" rx="6" fill="rgba(126,240,255,.08)"/>
+      <rect x="145" y="132" width="30" height="172" rx="6" fill="rgba(126,240,255,.08)"/>
+      <rect x="186" y="132" width="30" height="172" rx="6" fill="rgba(126,240,255,.08)"/>
+      <!-- 绕组横纹 -->
+      <line x1="104" y1="160" x2="134" y2="160"/>
+      <line x1="104" y1="190" x2="134" y2="190"/>
+      <line x1="104" y1="220" x2="134" y2="220"/>
+      <line x1="104" y1="250" x2="134" y2="250"/>
+      <line x1="104" y1="280" x2="134" y2="280"/>
+      <line x1="145" y1="160" x2="175" y2="160"/>
+      <line x1="145" y1="190" x2="175" y2="190"/>
+      <line x1="145" y1="220" x2="175" y2="220"/>
+      <line x1="145" y1="250" x2="175" y2="250"/>
+      <line x1="145" y1="280" x2="175" y2="280"/>
+      <line x1="186" y1="160" x2="216" y2="160"/>
+      <line x1="186" y1="190" x2="216" y2="190"/>
+      <line x1="186" y1="220" x2="216" y2="220"/>
+      <line x1="186" y1="250" x2="216" y2="250"/>
+      <line x1="186" y1="280" x2="216" y2="280"/>
+      <!-- 上端子 -->
+      <line x1="119" y1="108" x2="119" y2="78"/>
+      <circle cx="119" cy="72" r="5"/>
+      <line x1="160" y1="108" x2="160" y2="78"/>
+      <circle cx="160" cy="72" r="5"/>
+      <line x1="201" y1="108" x2="201" y2="78"/>
+      <circle cx="201" cy="72" r="5"/>
+      <!-- 下端子 -->
+      <line x1="119" y1="332" x2="119" y2="352"/>
+      <circle cx="119" cy="356" r="4"/>
+      <line x1="160" y1="332" x2="160" y2="352"/>
+      <circle cx="160" cy="356" r="4"/>
+      <line x1="201" y1="332" x2="201" y2="352"/>
+      <circle cx="201" cy="356" r="4"/>
+      <!-- 散热片 -->
+      <line x1="60" y1="130" x2="60" y2="330"/>
+      <line x1="50" y1="150" x2="50" y2="310"/>
+      <line x1="260" y1="130" x2="260" y2="330"/>
+      <line x1="270" y1="150" x2="270" y2="310"/>
+      <!-- 温度传感线 -->
+      <polyline points="119,132 100,110 78,110"/>
+      <circle cx="72" cy="110" r="4" fill="#22d3ee" stroke="none"/>
+    </g>
+  </svg>`;
+}
+
+function controllerSvg() {
+  return `
+  <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" aria-label="温控装置简笔画">
+    <g fill="none" stroke="#7fe7ff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <!-- 箱体 -->
+      <rect x="78" y="88" width="164" height="232" rx="8" fill="rgba(126,240,255,.06)"/>
+      <!-- 屏幕 -->
+      <rect x="98" y="110" width="124" height="86" rx="4" fill="rgba(34,211,238,.10)"/>
+      <polyline points="112,164 132,144 148,156 168,126 186,148 208,134"/>
+      <!-- 按键 -->
+      <circle cx="116" cy="230" r="10"/>
+      <circle cx="150" cy="230" r="10"/>
+      <circle cx="184" cy="230" r="10"/>
+      <circle cx="218" cy="230" r="10"/>
+      <line x1="110" y1="230" x2="122" y2="230"/>
+      <line x1="144" y1="230" x2="156" y2="230"/>
+      <line x1="184" y1="224" x2="184" y2="236"/>
+      <line x1="178" y1="230" x2="190" y2="230"/>
+      <rect x="112" y="262" width="112" height="26" rx="3"/>
+      <line x1="124" y1="275" x2="212" y2="275"/>
+      <!-- 指示灯 -->
+      <circle cx="108" cy="102" r="3" fill="#22d3ee" stroke="none"/>
+      <!-- 底部接线 -->
+      <line x1="110" y1="320" x2="110" y2="352"/>
+      <line x1="160" y1="320" x2="160" y2="352"/>
+      <line x1="210" y1="320" x2="210" y2="352"/>
+      <!-- 传感器探头 -->
+      <polyline points="110,352 90,372 70,372"/>
+      <circle cx="64" cy="372" r="5"/>
+      <polyline points="160,352 160,374 190,374"/>
+      <circle cx="196" cy="374" r="5"/>
+      <line x1="210" y1="352" x2="230" y2="370"/>
+      <circle cx="236" cy="373" r="5"/>
+      <!-- 报警灯 -->
+      <line x1="160" y1="88" x2="160" y2="64"/>
+      <circle cx="160" cy="56" r="8"/>
+      <line x1="160" y1="48" x2="160" y2="64"/>
+    </g>
+  </svg>`;
+}
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({
@@ -235,6 +567,5 @@ function escapeHtml(s) {
   }[c]));
 }
 </script>
-
 </body>
 </html>
