@@ -12,8 +12,8 @@
     --text:#f4f8ff;
     --muted:rgba(230,241,255,.78);
     --line:rgba(34,211,238,.35);
-    /* 背景图片位置：仓库里 images/bg-grid.svg，想换实拍图改成 images/bg.jpg 即可 */
-    --bg-image: url('images/bg-grid.svg');
+    /* 背景图片路径 */
+    --bg-image: url('energy-cube/IMG_6227.jpg');
     --app-h: 100vh;
   }
 
@@ -40,18 +40,6 @@
     background-position:center;
     background-repeat:no-repeat;
   }
-  /* 图片未加载或想额外叠网格时的兜底网格 */
-  .bg-layer::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background-image:
-      linear-gradient(rgba(34,211,238,.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(34,211,238,.06) 1px, transparent 1px);
-    background-size:56px 56px;
-    mask-image:radial-gradient(ellipse 85% 60% at 50% 36%, #000 20%, transparent 100%);
-    -webkit-mask-image:radial-gradient(ellipse 85% 60% at 50% 36%, #000 20%, transparent 100%);
-  }
   .bg-layer.visible{opacity:1;}
 
   /* 低透明度黑色遮挡 */
@@ -63,8 +51,8 @@
     opacity:0;
     transition:opacity 1.4s ease;
     background:
-      radial-gradient(ellipse at 50% 34%, rgba(0,0,0,.36) 0%, rgba(0,0,0,.64) 56%, rgba(0,0,0,.86) 100%),
-      linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.58));
+      radial-gradient(ellipse at 50% 30%, rgba(0,0,0,.30) 0%, rgba(0,0,0,.62) 56%, rgba(0,0,0,.86) 100%),
+      linear-gradient(180deg, rgba(0,0,0,.22), rgba(0,0,0,.58));
   }
   .bg-mask.visible{opacity:1;}
 
@@ -98,13 +86,13 @@
     flex-direction:column;
     align-items:center;
     justify-content:flex-start;
-    /* 紧接在 1/3 分界线下方开始排布 */
-    padding: calc(var(--app-h, 100vh) * 0.33 + 14px) 20px 20px;
+    /* 从 1/3 分界线下方紧接开始排布 */
+    padding: calc(var(--app-h, 100vh) * 0.33 + 10px) 20px 20px;
     text-align:center;
   }
 
   .title{
-    font-size:clamp(26px, 3.8vw, 36px);
+    font-size:clamp(25px, 3.6vw, 34px);
     font-weight:500;
     letter-spacing:6px;
     text-indent:6px;
@@ -117,27 +105,27 @@
   .title.show{opacity:1;transform:translateY(0);}
 
   .subtitle{
-    margin-top:9px;
-    font-size:clamp(12px, 1.5vw, 14.5px);
+    margin-top:8px;
+    font-size:clamp(12px, 1.45vw, 14px);
     font-weight:300;
-    color:rgba(232,244,255,.82);
+    color:rgba(232,244,255,.84);
     letter-spacing:3px;
     text-indent:3px;
     text-shadow:0 1px 10px rgba(0,0,0,.65);
     opacity:0;
     transform:translateY(10px);
-    transition:opacity .8s ease .1s, transform .8s ease .1s;
+    transition:opacity .8s ease .10s, transform .8s ease .10s;
   }
   .subtitle.show{opacity:1;transform:translateY(0);}
 
   .tagline{
-    margin-top:13px;
-    font-size:clamp(17px, 2.2vw, 21px);
+    margin-top:12px;
+    font-size:clamp(17px, 2.1vw, 20px);
     font-weight:500;
     color:#ffffff;
     letter-spacing:6px;
     text-indent:6px;
-    text-shadow:0 0 18px rgba(34,211,238,.35), 0 2px 12px rgba(0,0,0,.6);
+    text-shadow:0 0 18px rgba(34,211,238,.32), 0 2px 12px rgba(0,0,0,.6);
     opacity:0;
     transform:translateY(10px);
     transition:opacity .8s ease .18s, transform .8s ease .18s;
@@ -150,10 +138,10 @@
     justify-content:center;
     gap:12px;
     flex-wrap:wrap;
-    margin-top:24px;
+    margin-top:22px;
     opacity:0;
     transform:translateY(12px);
-    transition:opacity .9s ease .32s, transform .9s ease .32s;
+    transition:opacity .9s ease .30s, transform .9s ease .30s;
   }
   .actions.show{opacity:1;transform:translateY(0);}
 
@@ -165,10 +153,10 @@
     padding:8px 20px;
     font-size:14px;
     letter-spacing:2px;
-    color:rgba(255,255,255,.9);
+    color:rgba(255,255,255,.92);
     text-decoration:none;
     border-radius:999px;
-    border:1px solid rgba(255,255,255,.32);
+    border:1px solid rgba(255,255,255,.34);
     background:rgba(10,14,22,.36);
     backdrop-filter:blur(8px);
     -webkit-backdrop-filter:blur(8px);
@@ -177,7 +165,7 @@
   }
   .pill:hover{
     border-color:rgba(126,240,255,.85);
-    background:rgba(34,211,238,.16);
+    background:rgba(34,211,238,.18);
     color:#fff;
     transform:translateY(-2px);
     box-shadow:0 8px 24px rgba(34,211,238,.22);
@@ -187,10 +175,10 @@
     display:flex;
     align-items:center;
     gap:12px;
-    margin-top:18px;
+    margin-top:16px;
     opacity:0;
     transform:translateY(10px);
-    transition:opacity .9s ease .46s, transform .9s ease .46s;
+    transition:opacity .9s ease .44s, transform .9s ease .44s;
   }
   .social.show{opacity:1;transform:translateY(0);}
 
@@ -201,7 +189,7 @@
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    color:rgba(255,255,255,.82);
+    color:rgba(255,255,255,.84);
     background:rgba(255,255,255,.08);
     border:1px solid rgba(255,255,255,.16);
     text-decoration:none;
@@ -221,9 +209,8 @@
     .pill{padding:7px 16px;min-width:76px;font-size:13px;}
   }
   @media (max-height:620px){
-    .stage{padding-top: calc(var(--app-h, 100vh) * 0.33 + 8px);}
-    .actions{margin-top:16px;}
-    .social{margin-top:12px;}
+    .actions{margin-top:14px;}
+    .social{margin-top:10px;}
   }
 </style>
 </head>
@@ -266,94 +253,88 @@
 <script>
 (() => {
   /* =========================================================
-     1. 3D 模型尺寸与顶点（正面带门在 z = -D 一侧，面向观众）
+     1. 3D 预制舱几何数据
      ========================================================= */
   const L = 1.6, H = 0.725, D = 0.675;
   const BL = L + 0.12, BH = 0.11, BD = D + 0.08;
   const TX = 0.75, TH = 0.22, TZ = 0.36;
 
-  // 主体 8 点
+  // 主体
   const b0 = [-L, -H, -D], b1 = [ L, -H, -D], b2 = [ L, -H,  D], b3 = [-L, -H,  D];
   const t0 = [-L,  H, -D], t1 = [ L,  H, -D], t2 = [ L,  H,  D], t3 = [-L,  H,  D];
 
-  // 底座 8 点
+  // 底座
   const db0 = [-BL, -H - BH, -BD], db1 = [ BL, -H - BH, -BD];
   const db2 = [ BL, -H - BH,  BD], db3 = [-BL, -H - BH,  BD];
   const dt0 = [-BL, -H, -BD],      dt1 = [ BL, -H, -BD];
   const dt2 = [ BL, -H,  BD],      dt3 = [-BL, -H,  BD];
 
-  // 顶部通风箱 8 点
+  // 顶部通风箱
   const cb0 = [-TX, H, -TZ], cb1 = [ TX, H, -TZ], cb2 = [ TX, H, TZ], cb3 = [-TX, H, TZ];
   const ct0 = [-TX, H + TH, -TZ], ct1 = [ TX, H + TH, -TZ];
   const ct2 = [ TX, H + TH,  TZ], ct3 = [-TX, H + TH,  TZ];
 
   /* =========================================================
-     2. 外壳面（按外法线顶点顺序）
+     2. 外壳浅色面
      ========================================================= */
   const faces = [];
-  function addFace(pts, paletteKey) {
-    faces.push({ pts, paletteKey });
-  }
+  const addFace = (pts, paletteKey) => faces.push({ pts, paletteKey });
 
-  // 主体：前面 z=-D，右面 x=+L，顶面 y=+H
-  addFace([b1, b0, t0, t1], "bodyFront"); // 前面（z=-D）
-  addFace([b3, b2, t2, t3], "bodyBack");  // 后面（z=+D）
-  addFace([b0, b3, t3, t0], "bodyLeft");  // 左面
-  addFace([b2, b1, t1, t2], "bodyRight"); // 右面
-  addFace([t3, t2, t1, t0], "bodyTop");   // 顶面
-  addFace([b0, b1, b2, b3], "bodyBottom");// 底面
+  addFace([b1, b0, t0, t1], "bodyFront");
+  addFace([b3, b2, t2, t3], "bodyBack");
+  addFace([b0, b3, t3, t0], "bodyLeft");
+  addFace([b2, b1, t1, t2], "bodyRight");
+  addFace([t3, t2, t1, t0], "bodyTop");
+  addFace([b0, b1, b2, b3], "bodyBottom");
 
-  // 底座
   addFace([db1, db0, dt0, dt1], "baseFront");
   addFace([db3, db2, dt2, dt3], "baseBack");
   addFace([db0, db3, dt3, dt0], "baseLeft");
   addFace([db2, db1, dt1, dt2], "baseRight");
   addFace([dt3, dt2, dt1, dt0], "baseTop");
 
-  // 顶部通风箱
   addFace([cb1, cb0, ct0, ct1], "boxFront");
   addFace([cb3, cb2, ct2, ct3], "boxBack");
   addFace([cb0, cb3, ct3, ct0], "boxLeft");
   addFace([cb2, cb1, ct1, ct2], "boxRight");
   addFace([ct3, ct2, ct1, ct0], "boxTop");
 
-  /* 浅色柔和面配色（冰蓝白 / 浅灰青） */
   const palette = {
-    bodyFront:  { top: "rgba(224,247,255,", bottom: "rgba(166,222,248,", aTop: 0.36, aBottom: 0.27 },
-    bodyBack:   { top: "rgba(190,232,250,", bottom: "rgba(130,190,226,", aTop: 0.32, aBottom: 0.30 },
-    bodyLeft:   { top: "rgba(160,210,238,", bottom: "rgba(104,164,204,", aTop: 0.34, aBottom: 0.36 },
-    bodyRight:  { top: "rgba(184,228,250,", bottom: "rgba(118,182,224,", aTop: 0.35, aBottom: 0.41 },
-    bodyTop:    { top: "rgba(244,253,255,", bottom: "rgba(202,238,252,", aTop: 0.46, aBottom: 0.34 },
-    bodyBottom: { top: "rgba(150,195,220,", bottom: "rgba(95,140,170,",  aTop: 0.24, aBottom: 0.26 },
+    bodyFront:  { top: "rgba(226,248,255,", bottom: "rgba(170,224,248,", aTop: 0.36, aBottom: 0.27 },
+    bodyBack:   { top: "rgba(192,234,250,", bottom: "rgba(132,192,226,", aTop: 0.30, aBottom: 0.28 },
+    bodyLeft:   { top: "rgba(162,212,238,", bottom: "rgba(106,166,204,", aTop: 0.32, aBottom: 0.34 },
+    bodyRight:  { top: "rgba(186,230,250,", bottom: "rgba(120,184,224,", aTop: 0.35, aBottom: 0.40 },
+    bodyTop:    { top: "rgba(246,254,255,", bottom: "rgba(204,240,252,", aTop: 0.46, aBottom: 0.34 },
+    bodyBottom: { top: "rgba(150,195,220,", bottom: "rgba(95,140,170,",  aTop: 0.22, aBottom: 0.24 },
 
-    baseFront:  { top: "rgba(162,204,230,", bottom: "rgba(104,152,186,", aTop: 0.34, aBottom: 0.30 },
-    baseBack:   { top: "rgba(140,186,214,", bottom: "rgba(90,136,168,",  aTop: 0.28, aBottom: 0.28 },
-    baseLeft:   { top: "rgba(136,180,208,", bottom: "rgba(86,130,162,",  aTop: 0.30, aBottom: 0.32 },
-    baseRight:  { top: "rgba(138,184,214,", bottom: "rgba(84,130,164,",  aTop: 0.34, aBottom: 0.36 },
-    baseTop:    { top: "rgba(194,228,246,", bottom: "rgba(148,198,228,", aTop: 0.36, aBottom: 0.30 },
+    baseFront:  { top: "rgba(164,206,230,", bottom: "rgba(106,154,186,", aTop: 0.34, aBottom: 0.30 },
+    baseBack:   { top: "rgba(142,188,214,", bottom: "rgba(92,138,168,",  aTop: 0.26, aBottom: 0.26 },
+    baseLeft:   { top: "rgba(138,182,208,", bottom: "rgba(88,132,162,",  aTop: 0.28, aBottom: 0.30 },
+    baseRight:  { top: "rgba(140,186,214,", bottom: "rgba(86,132,164,",  aTop: 0.34, aBottom: 0.36 },
+    baseTop:    { top: "rgba(196,230,246,", bottom: "rgba(150,200,228,", aTop: 0.36, aBottom: 0.30 },
 
-    boxFront:   { top: "rgba(232,250,255,", bottom: "rgba(186,230,250,", aTop: 0.40, aBottom: 0.34 },
-    boxBack:    { top: "rgba(210,240,252,", bottom: "rgba(160,212,240,", aTop: 0.32, aBottom: 0.32 },
-    boxLeft:    { top: "rgba(196,234,250,", bottom: "rgba(142,198,228,", aTop: 0.34, aBottom: 0.36 },
-    boxRight:   { top: "rgba(200,238,252,", bottom: "rgba(150,205,235,", aTop: 0.38, aBottom: 0.38 },
-    boxTop:     { top: "rgba(250,254,255,", bottom: "rgba(220,244,255,", aTop: 0.46, aBottom: 0.38 }
+    boxFront:   { top: "rgba(234,251,255,", bottom: "rgba(188,232,250,", aTop: 0.40, aBottom: 0.34 },
+    boxBack:    { top: "rgba(212,242,252,", bottom: "rgba(162,214,240,", aTop: 0.30, aBottom: 0.30 },
+    boxLeft:    { top: "rgba(198,236,250,", bottom: "rgba(144,200,228,", aTop: 0.32, aBottom: 0.34 },
+    boxRight:   { top: "rgba(202,240,252,", bottom: "rgba(152,207,235,", aTop: 0.38, aBottom: 0.38 },
+    boxTop:     { top: "rgba(251,255,255,", bottom: "rgba(222,246,255,", aTop: 0.46, aBottom: 0.38 }
   };
 
   /* =========================================================
-     3. 结构线条（门、百叶在面向观众的 z=-D 和 x=+L 一侧）
+     3. 线条数据
      ========================================================= */
   const segments = [];
   function addSeg(p1, p2, kind, tier) {
     segments.push({
       p1, p2, kind, tier,
-      delay: tier * 115 + Math.random() * 150,
-      flyDur: 800 + Math.random() * 240,
+      delay: tier * 110 + Math.random() * 150,
+      flyDur: 780 + Math.random() * 240,
       angleBias: (Math.random() - 0.5) * 0.7,
-      distBias: 0.86 + Math.random() * 0.22
+      distBias: 0.88 + Math.random() * 0.20
     });
   }
 
-  // 主体 12 条主棱
+  // 主体棱线
   addSeg(b0, b1, "frame", 0); addSeg(b1, b2, "frame", 0);
   addSeg(b2, b3, "frame", 0); addSeg(b3, b0, "frame", 0);
   addSeg(t0, t1, "frame", 0); addSeg(t1, t2, "frame", 0);
@@ -361,7 +342,7 @@
   addSeg(b0, t0, "frame", 0); addSeg(b1, t1, "frame", 0);
   addSeg(b2, t2, "frame", 0); addSeg(b3, t3, "frame", 0);
 
-  // 底座线框
+  // 底座
   addSeg(db0, db1, "base", 0); addSeg(db1, db2, "base", 0);
   addSeg(db2, db3, "base", 0); addSeg(db3, db0, "base", 0);
   addSeg(dt0, dt1, "base", 1); addSeg(dt1, dt2, "base", 1);
@@ -369,7 +350,7 @@
   addSeg(db0, dt0, "base", 0); addSeg(db1, dt1, "base", 0);
   addSeg(db2, dt2, "base", 0); addSeg(db3, dt3, "base", 0);
 
-  // 模块化分段（两处分缝）
+  // 模块分段
   [-0.55, 0.55].forEach(x => {
     addSeg([x, -H, -D], [x,  H, -D], "frame", 1);
     addSeg([x, -H,  D], [x,  H,  D], "frame", 1);
@@ -377,7 +358,7 @@
     addSeg([x, -H, -D], [x, -H,  D], "frame", 1);
   });
 
-  // 顶部通风箱线框
+  // 顶部通风箱
   addSeg(cb0, cb1, "box", 1); addSeg(cb1, cb2, "box", 1);
   addSeg(cb2, cb3, "box", 1); addSeg(cb3, cb0, "box", 1);
   addSeg(ct0, ct1, "box", 1); addSeg(ct1, ct2, "box", 1);
@@ -389,7 +370,7 @@
   addSeg([-1.25, H, -0.35], [-1.25, H + 0.52, -0.35], "box", 1);
   addSeg([ 1.25, H, -0.35], [ 1.25, H + 0.52, -0.35], "box", 1);
 
-  // 正面（z = -D）双开检修门
+  // 正面检修门
   const fz = -D - 0.006;
   const dx0 = -1.05, dx1 = -0.15, dy0 = -H + 0.16, dy1 = H - 0.16;
   addSeg([dx0, dy0, fz], [dx1, dy0, fz], "door", 2);
@@ -401,36 +382,45 @@
   addSeg([dmx - 0.07, 0.02, fz], [dmx - 0.07, -0.12, fz], "door", 2);
   addSeg([dmx + 0.07, 0.02, fz], [dmx + 0.07, -0.12, fz], "door", 2);
 
-  // 正面右侧控制面板 / 观察窗
+  // 控制面板
   const px0 = 0.15, px1 = 1.1, py0 = -0.18, py1 = 0.42;
   addSeg([px0, py0, fz], [px1, py0, fz], "door", 2);
   addSeg([px1, py0, fz], [px1, py1, fz], "door", 2);
   addSeg([px1, py1, fz], [px0, py1, fz], "door", 2);
   addSeg([px0, py1, fz], [px0, py0, fz], "door", 2);
 
-  // 正面右下方百叶格栅
+  // 正面百叶
   for (let i = 0; i < 5; i++) {
     const y = -0.45 + i * 0.13;
     addSeg([0.22, y, fz], [1.02, y, fz], "louver", 3);
   }
 
-  // 右侧面（x = +L）百叶
+  // 右侧百叶
   const sx = L + 0.006;
   for (let i = 0; i < 4; i++) {
     const y = -0.28 + i * 0.16;
     addSeg([sx, y, -0.42], [sx, y, 0.42], "louver", 3);
   }
 
-  // 能量母线（点亮内部 / 外壳表面能量线）
+  // 能量母线
   addSeg([-1.15, 0.10, -D - 0.007], [0.95, 0.10, -D - 0.007], "energy", 4);
   addSeg([-1.15, 0.26, -D - 0.007], [0.95, 0.26, -D - 0.007], "energy", 4);
   addSeg([0.34, 0.10, -D - 0.007], [0.34, 0.48, -D - 0.007], "energy", 4);
   addSeg([0.62, 0.10, -D - 0.007], [0.62, 0.48, -D - 0.007], "energy", 4);
 
   /* =========================================================
-     4. 3D 变换与投影
+     4. 固定投影（无运镜）
      ========================================================= */
-  function transformPoint(p, yaw, pitch) {
+  const canvas = document.getElementById("wireCanvas");
+  const ctx = canvas.getContext("2d");
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  let W = window.innerWidth;
+  let H = window.innerHeight;
+  let CAM = null;
+
+  function transformPoint(p) {
+    const yaw = -0.52, pitch = 0.27;
     const [x, y, z] = p;
     const cy = Math.cos(yaw), sy = Math.sin(yaw);
     const cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -442,7 +432,7 @@
   }
 
   function projectPoint(p, cam) {
-    const t = transformPoint(p, cam.yaw, cam.pitch);
+    const t = transformPoint(p);
     const f = cam.persp / (cam.persp + t.z);
     return {
       x: cam.cx + t.x * cam.scale * f,
@@ -450,6 +440,37 @@
       z: t.z
     };
   }
+
+  function computeCam() {
+    const yaw = -0.52, pitch = 0.27, persp = 6.2;
+    const scale = Math.min(W * 0.19, H * 0.082);
+
+    const bottomPts = [db0, db1, db2, db3, b0, b1, b2, b3];
+    let maxYOffset = 0;
+    bottomPts.forEach(p => {
+      const t = transformPoint(p);
+      const f = persp / (persp + t.z);
+      const sy = -t.y * scale * f;
+      if (sy > maxYOffset) maxYOffset = sy;
+    });
+
+    const cy = H * 0.33 - maxYOffset;
+    return { cx: W / 2, cy, scale, persp };
+  }
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    document.documentElement.style.setProperty("--app-h", H + "px");
+    CAM = computeCam();
+  }
+  window.addEventListener("resize", resize);
+  resize();
 
   function faceNormal(quad) {
     const [a, b, c] = quad;
@@ -462,7 +483,8 @@
     ];
   }
 
-  function rotateNormal(n, yaw, pitch) {
+  function rotateNormal(n) {
+    const yaw = -0.52, pitch = 0.27;
     const [x, y, z] = n;
     const cy = Math.cos(yaw), sy = Math.sin(yaw);
     const cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -472,74 +494,6 @@
     return { x: x1, y: y * cp + z1 * sp, z: z2 };
   }
 
-  /* =========================================================
-     5. Canvas 尺寸与目标位置（底部严格落在 1/3 处）
-     ========================================================= */
-  const canvas = document.getElementById("wireCanvas");
-  const ctx = canvas.getContext("2d");
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-  let W = window.innerWidth;
-  let H = window.innerHeight;
-
-  function resize() {
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = W * DPR;
-    canvas.height = H * DPR;
-    canvas.style.width = W + "px";
-    canvas.style.height = H + "px";
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    document.documentElement.style.setProperty("--app-h", H + "px");
-  }
-  window.addEventListener("resize", resize);
-  resize();
-
-  function getTargetCam() {
-    const yaw = -0.52;
-    const pitch = 0.27;
-    const scale = Math.min(W * 0.19, H * 0.082);
-    // 求所有底部最低点投影后的最大向下偏移
-    const bottomPts = [
-      db0, db1, db2, db3,
-      b0, b1, b2, b3
-    ];
-    let maxYOffset = 0;
-    bottomPts.forEach(p => {
-      const t = transformPoint(p, yaw, pitch);
-      const f = 6.2 / (6.2 + t.z);
-      const sy = -t.y * scale * f;
-      if (sy > maxYOffset) maxYOffset = sy;
-    });
-    const cy = H * 0.33 - maxYOffset;
-    return { cx: W / 2, cy, scale, yaw, pitch, persp: 6.2 };
-  }
-
-  function getAssembleCam(rawProgress) {
-    const target = getTargetCam();
-    const e = easeInOutCubic(rawProgress);
-    const cx = W / 2;
-    const cy = H * 0.45;
-    const scale = target.scale * 1.16 * (0.86 + 0.14 * e);
-    const yaw = -0.92 + (target.yaw + 0.92) * e;
-    const pitch = 0.44 + (target.pitch - 0.44) * e;
-    return { cx, cy, scale, yaw, pitch, persp: 6.2 };
-  }
-
-  function lerpCam(a, b, t) {
-    return {
-      cx: a.cx + (b.cx - a.cx) * t,
-      cy: a.cy + (b.cy - a.cy) * t,
-      scale: a.scale + (b.scale - a.scale) * t,
-      yaw: a.yaw + (b.yaw - a.yaw) * t,
-      pitch: a.pitch + (b.pitch - a.pitch) * t,
-      persp: 6.2
-    };
-  }
-
-  /* =========================================================
-     6. 缓动与时间轴
-     ========================================================= */
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
   const easeInOutCubic = t => {
@@ -547,38 +501,23 @@
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   };
 
-  const assembleDur = 2150;
-
-  const T = {
-    blackHold: 520,
-    drawStart: 520,
-    assembleEnd: 520 + assembleDur,   // 2670
-    riseStart: 2790,
-    riseDur: 820,
-    riseEnd: 3610,
-    bgStart: 940,
-    textStart: 3440
-  };
-
   /* =========================================================
-     7. 绘制逻辑
+     5. 绘制面与线
      ========================================================= */
-  function drawFaces(cam, faceOpacity) {
+  function drawFaces(faceOpacity) {
     if (faceOpacity <= 0.001) return;
 
     const visible = [];
     faces.forEach(f => {
       const n = faceNormal(f.pts);
-      const rn = rotateNormal(n, cam.yaw, cam.pitch);
-      // 背面剔除：朝向相机的法线 z 分量应 < 0
+      const rn = rotateNormal(n);
       if (rn.z >= -0.02) return;
 
-      const proj = f.pts.map(p => projectPoint(p, cam));
+      const proj = f.pts.map(p => projectPoint(p, CAM));
       const avgZ = proj.reduce((s, p) => s + p.z, 0) / proj.length;
       visible.push({ f, proj, avgZ });
     });
 
-    // 远的先画
     visible.sort((a, b) => b.avgZ - a.avgZ);
 
     visible.forEach(item => {
@@ -598,44 +537,38 @@
 
       ctx.beginPath();
       ctx.moveTo(proj[0].x, proj[0].y);
-      for (let i = 1; i < proj.length; i++) {
-        ctx.lineTo(proj[i].x, proj[i].y);
-      }
+      for (let i = 1; i < proj.length; i++) ctx.lineTo(proj[i].x, proj[i].y);
       ctx.closePath();
       ctx.fillStyle = g;
       ctx.fill();
 
-      // 极细的柔和边缘
       ctx.strokeStyle = `rgba(232,251,255,${(0.34 * faceOpacity).toFixed(3)})`;
       ctx.lineWidth = 0.8;
       ctx.stroke();
     });
   }
 
-  function drawSegments(t, cam, clarity) {
+  function drawSegments(t, clarity) {
     const baseGlow = 3 + clarity * 6;
 
-    segments.forEach((seg, idx) => {
-      const pRaw = (t - T.drawStart - seg.delay) / seg.flyDur;
+    segments.forEach(seg => {
+      const pRaw = (t - DRAW_START - seg.delay) / seg.flyDur;
       if (pRaw <= 0) return;
 
       const p = clamp(pRaw, 0, 1);
       const flyEase = easeOutCubic(p);
-      const drawP = easeOutCubic(clamp((p - 0.1) / 0.9, 0, 1));
+      const drawP = easeOutCubic(clamp((p - 0.08) / 0.92, 0, 1));
 
-      // 目标投影
-      const pa = projectPoint(seg.p1, cam);
-      const pb = projectPoint(seg.p2, cam);
+      const pa = projectPoint(seg.p1, CAM);
+      const pb = projectPoint(seg.p2, CAM);
 
-      // 从屏幕外向内飞的偏移方向
       const mx = (pa.x + pb.x) / 2;
       const my = (pa.y + pb.y) / 2;
       let dx = mx - W / 2;
       let dy = my - H / 2;
-      let len = Math.hypot(dx, dy) || 1;
+      const len = Math.hypot(dx, dy) || 1;
       dx /= len; dy /= len;
 
-      // 加一点角度散开
       const ang = seg.angleBias;
       const ca = Math.cos(ang), sa = Math.sin(ang);
       const rdx = dx * ca - dy * sa;
@@ -654,7 +587,6 @@
       const ex = ax + (bx - ax) * drawP;
       const ey = ay + (by - ay) * drawP;
 
-      // 颜色与线宽
       let stroke, lw = 1.35 + clarity * 0.45, glow = baseGlow;
 
       if (seg.kind === "frame") {
@@ -672,7 +604,7 @@
       } else if (seg.kind === "louver") {
         stroke = `rgba(182,232,252,${0.58 + clarity * 0.34})`;
         lw = 1.0 + clarity * 0.3;
-      } else { // energy
+      } else {
         stroke = `rgba(126,242,255,${0.78 + clarity * 0.22})`;
         lw = 1.35 + clarity * 0.5;
         glow = baseGlow + 4;
@@ -690,7 +622,7 @@
         : "rgba(34,211,238,0.62)";
       ctx.shadowBlur = glow;
 
-      // 飞行尾迹（向外拖出的淡淡光束）
+      // 飞行尾迹
       if (p < 0.98) {
         const tailLen = 46 + 60 * (1 - p);
         const tx = ex + rdx * tailLen;
@@ -704,7 +636,6 @@
         ctx.moveTo(ex, ey);
         ctx.lineTo(tx, ty);
         ctx.stroke();
-        // 恢复主线样式
         ctx.strokeStyle = stroke;
         ctx.shadowColor = seg.kind === "energy"
           ? "rgba(34,211,238,0.95)"
@@ -716,7 +647,6 @@
       ctx.lineTo(ex, ey);
       ctx.stroke();
 
-      // 落位 / 飞行端点微光
       if (p < 1) {
         ctx.fillStyle = "rgba(210,252,255,0.95)";
         ctx.beginPath();
@@ -727,9 +657,8 @@
     });
   }
 
-  function drawGroundGlow(cam, rise) {
-    if (rise < 0.6) return;
-    const alpha = (rise - 0.6) / 0.4;
+  function drawGroundGlow(cam, alpha) {
+    if (alpha <= 0.01) return;
     const p = projectPoint([0, -H - BH - 0.02, 0], cam);
     const rx = cam.scale * 2.25;
     const ry = rx * 0.22;
@@ -748,54 +677,44 @@
   }
 
   /* =========================================================
-     8. 主循环
+     6. 时间轴与主循环
      ========================================================= */
+  const BLACK_HOLD = 480;
+  const DRAW_START = BLACK_HOLD;
+  const ASSEMBLE_DUR = 2050;
+  const ENHANCE_START = DRAW_START + ASSEMBLE_DUR;
+  const ENHANCE_DUR = 650;
+  const TEXT_START = ENHANCE_START + 360;
+
   const startTime = performance.now();
   let bgShown = false;
   let textShown = false;
 
   function render(now) {
     const t = now - startTime;
-
     ctx.clearRect(0, 0, W, H);
 
-    // 开场黑幕淡出
-    if (t > 360) {
+    if (t > 320) {
       document.getElementById("curtain").classList.add("lift");
     }
 
-    // 背景淡入
-    if (!bgShown && t >= T.bgStart) {
+    if (!bgShown && t >= DRAW_START + 420) {
       bgShown = true;
       document.getElementById("bgLayer").classList.add("visible");
       document.getElementById("bgMask").classList.add("visible");
     }
 
-    // 计算当前相机
-    const target = getTargetCam();
-    const assembleRaw = clamp((t - T.drawStart) / assembleDur, 0, 1);
-    const riseRaw = clamp((t - T.riseStart) / T.riseDur, 0, 1);
-    const riseEase = easeInOutCubic(riseRaw);
+    const assembleRaw = clamp((t - DRAW_START) / ASSEMBLE_DUR, 0, 1);
+    const enhanceRaw = clamp((t - ENHANCE_START) / ENHANCE_DUR, 0, 1);
 
-    let cam;
-    if (t < T.riseStart) {
-      cam = getAssembleCam(assembleRaw);
-    } else {
-      const startCam = getAssembleCam(1);
-      cam = lerpCam(startCam, target, riseEase);
-    }
+    // 清晰度：组装中逐步显现，完成后继续加深
+    const clarity = clamp(0.55 + 0.25 * assembleRaw + 0.20 * easeOutCubic(enhanceRaw), 0, 1);
+    const faceOpacity = easeOutCubic(clamp((assembleRaw - 0.35) / 0.65, 0, 1)) * (0.88 + 0.12 * easeOutCubic(enhanceRaw));
 
-    // 清晰度随组装与上升加深
-    const clarity = clamp(0.55 + 0.2 * assembleRaw + 0.25 * riseEase, 0, 1);
-
-    // 外壳面显现
-    const faceReveal = easeOutCubic(clamp((assembleRaw - 0.38) / 0.62, 0, 1));
-    const faceOpacity = faceReveal * (0.86 + 0.14 * clarity);
-
-    if (t >= T.drawStart) {
-      // 背后柔光
-      const pCenter = projectPoint([0, 0, 0], cam);
-      const glowR = cam.scale * 3.4;
+    if (t >= DRAW_START) {
+      // 背景柔光
+      const pCenter = projectPoint([0, 0, 0], CAM);
+      const glowR = CAM.scale * 3.4;
       const bgGlow = ctx.createRadialGradient(
         pCenter.x, pCenter.y, 2,
         pCenter.x, pCenter.y, glowR
@@ -808,18 +727,12 @@
       ctx.arc(pCenter.x, pCenter.y, glowR, 0, Math.PI * 2);
       ctx.fill();
 
-      // 1) 外壳面
-      drawFaces(cam, faceOpacity);
-
-      // 2) 线条
-      drawSegments(t, cam, clarity);
-
-      // 3) 地面柔光
-      drawGroundGlow(cam, riseEase);
+      drawFaces(faceOpacity);
+      drawSegments(t, clarity);
+      drawGroundGlow(CAM, easeOutCubic(clamp((assembleRaw - 0.55) / 0.45, 0, 1)));
     }
 
-    // 文字依次出现
-    if (!textShown && t >= T.textStart) {
+    if (!textShown && t >= TEXT_START) {
       textShown = true;
       document.getElementById("title").classList.add("show");
       setTimeout(() => document.getElementById("subtitle").classList.add("show"), 100);
@@ -831,7 +744,6 @@
     requestAnimationFrame(render);
   }
 
-  // 阻止空链接跳转
   document.querySelectorAll('a[href="#"]').forEach(a => {
     a.addEventListener("click", e => e.preventDefault());
   });
