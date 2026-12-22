@@ -3,286 +3,842 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>能源魔方 · 设备信息一码直达</title>
+<title>能源魔方 · 智绘建站</title>
 <style>
   :root{
-    --bg:#04070e;
+    --bg:#000000;
     --cyan:#22d3ee;
     --blue:#4f7cff;
-    --text:#e6f1ff;
-    --muted:#8ea3bf;
+    --text:#f4f8ff;
+    --muted:rgba(230,241,255,.78);
+    --line:rgba(34,211,238,.35);
+    /* 背景图片位置：仓库里 images/bg-grid.svg，想换实拍图改成 images/bg.jpg 即可 */
+    --bg-image: url('images/bg-grid.svg');
+    --app-h: 100vh;
   }
+
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{height:100%;}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
-    background:var(--bg);
+    background:#000;
     color:var(--text);
-    overflow-x:hidden;
+    overflow:hidden;
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ========== 背景层 ========== */
-  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
-  .bg-svg{position:absolute;inset:0;width:100%;height:100%;}
-  .bg-grid{
-    position:absolute;inset:0;
+  /* ========== 背景图片层 ========== */
+  .bg-layer{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    opacity:0;
+    transition:opacity 1.4s ease;
+    background-color:#040811;
+    background-image:var(--bg-image);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+  }
+  /* 图片未加载或想额外叠网格时的兜底网格 */
+  .bg-layer::before{
+    content:"";
+    position:absolute;
+    inset:0;
     background-image:
-      linear-gradient(rgba(34,211,238,.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(34,211,238,.07) 1px, transparent 1px);
+      linear-gradient(rgba(34,211,238,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,211,238,.06) 1px, transparent 1px);
     background-size:56px 56px;
-    mask-image:radial-gradient(ellipse 80% 60% at 50% 40%, #000 25%, transparent 100%);
-    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 40%, #000 25%, transparent 100%);
+    mask-image:radial-gradient(ellipse 85% 60% at 50% 36%, #000 20%, transparent 100%);
+    -webkit-mask-image:radial-gradient(ellipse 85% 60% at 50% 36%, #000 20%, transparent 100%);
   }
-  .bg-glow{
-    position:absolute;left:50%;top:34%;width:1200px;height:1200px;
-    transform:translate(-50%,-50%);
-    background:radial-gradient(circle, rgba(34,211,238,.16) 0%, rgba(79,124,255,.10) 35%, transparent 70%);
-    animation:breathe 8s ease-in-out infinite;
+  .bg-layer.visible{opacity:1;}
+
+  /* 低透明度黑色遮挡 */
+  .bg-mask{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity 1.4s ease;
+    background:
+      radial-gradient(ellipse at 50% 34%, rgba(0,0,0,.36) 0%, rgba(0,0,0,.64) 56%, rgba(0,0,0,.86) 100%),
+      linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.58));
   }
-  @keyframes breathe{0%,100%{opacity:.7;}50%{opacity:1;}}
-  .scanline{
-    position:absolute;left:0;right:0;height:140px;top:-140px;
-    background:linear-gradient(180deg, transparent, rgba(34,211,238,.07), transparent);
-    animation:scan 9s linear infinite;
-  }
-  @keyframes scan{0%{top:-160px;}100%{top:100%;}}
-  .bg-vignette{
-    position:absolute;inset:0;
-    background:radial-gradient(ellipse at 50% 45%, transparent 25%, rgba(4,7,14,.72) 78%, #04070e 100%);
+  .bg-mask.visible{opacity:1;}
+
+  /* ========== 预制舱 Canvas ========== */
+  #wireCanvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:3;
+    pointer-events:none;
   }
 
-  /* ========== 页面层 ========== */
-  .page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;}
-
-  .topbar{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:22px clamp(20px,5vw,56px);
+  /* ========== 开场黑幕 ========== */
+  .curtain{
+    position:fixed;
+    inset:0;
+    background:#000;
+    z-index:10;
+    pointer-events:none;
+    transition:opacity 1.0s ease;
   }
-  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.05em;}
-  .brand svg{width:32px;height:32px;filter:drop-shadow(0 0 10px rgba(34,211,238,.5));}
-  .brand span{font-size:16px;}
+  .curtain.lift{opacity:0;}
 
-  .status{
-    display:flex;align-items:center;gap:8px;
-    font-size:12px;color:var(--muted);
-    border:1px solid rgba(34,211,238,.25);
-    padding:6px 14px;border-radius:999px;
-    background:rgba(34,211,238,.05);
-    letter-spacing:.08em;
-  }
-  .dot{
-    width:6px;height:6px;border-radius:50%;
-    background:var(--cyan);
-    box-shadow:0 0 8px var(--cyan);
-    animation:pulse 2s ease-in-out infinite;
-  }
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
-
-  .hero{
-    flex:1;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  /* ========== 前景文字与按钮 ========== */
+  .stage{
+    position:relative;
+    z-index:4;
+    height:var(--app-h, 100vh);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    /* 紧接在 1/3 分界线下方开始排布 */
+    padding: calc(var(--app-h, 100vh) * 0.33 + 14px) 20px 20px;
     text-align:center;
-    padding:40px clamp(20px,5vw,56px) 80px;
   }
 
-  .badge{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:8px 18px;border-radius:999px;
-    font-size:13px;color:#9fe8ff;letter-spacing:.1em;
-    border:1px solid rgba(34,211,238,.3);
-    background:rgba(34,211,238,.07);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
-    margin-bottom:30px;
+  .title{
+    font-size:clamp(26px, 3.8vw, 36px);
+    font-weight:500;
+    letter-spacing:6px;
+    text-indent:6px;
+    color:#fff;
+    text-shadow:0 2px 18px rgba(0,0,0,.55);
+    opacity:0;
+    transform:translateY(12px);
+    transition:opacity .8s ease, transform .8s ease;
   }
+  .title.show{opacity:1;transform:translateY(0);}
 
-  .hero h1{
-    font-size:clamp(44px,10vw,108px);
-    font-weight:800;
-    letter-spacing:.08em;
-    line-height:1.08;
-    background:linear-gradient(180deg,#ffffff 8%, #8be9ff 55%, #4f7cff 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;
-    filter:drop-shadow(0 0 34px rgba(34,211,238,.35));
+  .subtitle{
+    margin-top:9px;
+    font-size:clamp(12px, 1.5vw, 14.5px);
+    font-weight:300;
+    color:rgba(232,244,255,.82);
+    letter-spacing:3px;
+    text-indent:3px;
+    text-shadow:0 1px 10px rgba(0,0,0,.65);
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity .8s ease .1s, transform .8s ease .1s;
   }
+  .subtitle.show{opacity:1;transform:translateY(0);}
 
-  .en{
-    margin-top:16px;
-    font-size:clamp(11px,2vw,14px);
-    letter-spacing:.55em;
-    color:rgba(142,163,191,.75);
-    text-transform:uppercase;
+  .tagline{
+    margin-top:13px;
+    font-size:clamp(17px, 2.2vw, 21px);
+    font-weight:500;
+    color:#ffffff;
+    letter-spacing:6px;
+    text-indent:6px;
+    text-shadow:0 0 18px rgba(34,211,238,.35), 0 2px 12px rgba(0,0,0,.6);
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity .8s ease .18s, transform .8s ease .18s;
   }
-
-  .desc{
-    margin-top:28px;
-    max-width:560px;
-    font-size:clamp(14px,2.2vw,17px);
-    color:var(--muted);
-    line-height:1.85;
-  }
+  .tagline.show{opacity:1;transform:translateY(0);}
 
   .actions{
-    display:flex;gap:16px;margin-top:46px;
-    flex-wrap:wrap;justify-content:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:24px;
+    opacity:0;
+    transform:translateY(12px);
+    transition:opacity .9s ease .32s, transform .9s ease .32s;
   }
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;
-    min-width:172px;padding:16px 34px;
-    font-size:15px;font-weight:600;letter-spacing:.08em;
-    border-radius:12px;text-decoration:none;cursor:pointer;
+  .actions.show{opacity:1;transform:translateY(0);}
+
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:86px;
+    padding:8px 20px;
+    font-size:14px;
+    letter-spacing:2px;
+    color:rgba(255,255,255,.9);
+    text-decoration:none;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.32);
+    background:rgba(10,14,22,.36);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
     transition:all .25s ease;
     -webkit-tap-highlight-color:transparent;
   }
-  .btn-primary{
-    color:#04121a;
-    background:linear-gradient(135deg,#7ef0ff,#22d3ee 45%,#4f7cff);
-    box-shadow:0 0 0 1px rgba(126,240,255,.55), 0 8px 30px rgba(34,211,238,.35);
-  }
-  .btn-primary:hover{
+  .pill:hover{
+    border-color:rgba(126,240,255,.85);
+    background:rgba(34,211,238,.16);
+    color:#fff;
     transform:translateY(-2px);
-    box-shadow:0 0 0 1px rgba(126,240,255,.9), 0 14px 40px rgba(34,211,238,.5);
-  }
-  .btn-ghost{
-    color:#bfe9ff;
-    border:1px solid rgba(34,211,238,.35);
-    background:rgba(34,211,238,.06);
-    backdrop-filter:blur(6px);
-    -webkit-backdrop-filter:blur(6px);
-  }
-  .btn-ghost:hover{
-    transform:translateY(-2px);
-    border-color:rgba(34,211,238,.8);
-    background:rgba(34,211,238,.14);
+    box-shadow:0 8px 24px rgba(34,211,238,.22);
   }
 
-  .foot{
-    padding:22px clamp(20px,5vw,56px);
-    text-align:center;
-    font-size:12px;
-    color:rgba(142,163,191,.6);
-    letter-spacing:.06em;
+  .social{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:18px;
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity .9s ease .46s, transform .9s ease .46s;
   }
+  .social.show{opacity:1;transform:translateY(0);}
+
+  .icon-btn{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:rgba(255,255,255,.82);
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16);
+    text-decoration:none;
+    transition:all .22s ease;
+  }
+  .icon-btn:hover{
+    background:rgba(34,211,238,.18);
+    border-color:rgba(34,211,238,.65);
+    color:#fff;
+    transform:translateY(-2px);
+  }
+  .icon-btn svg{width:15px;height:15px;fill:currentColor;}
 
   @media (max-width:560px){
-    .status{display:none;}
-    .actions{width:100%;flex-direction:column;}
-    .btn{width:100%;}
-    .hero{padding-bottom:56px;}
+    .title{letter-spacing:4px;text-indent:4px;}
+    .tagline{letter-spacing:5px;text-indent:5px;}
+    .pill{padding:7px 16px;min-width:76px;font-size:13px;}
+  }
+  @media (max-height:620px){
+    .stage{padding-top: calc(var(--app-h, 100vh) * 0.33 + 8px);}
+    .actions{margin-top:16px;}
+    .social{margin-top:12px;}
   }
 </style>
 </head>
 <body>
 
-  <!-- 背景 -->
-  <div class="bg" aria-hidden="true">
-    <svg class="bg-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <defs>
-        <linearGradient id="panelFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#22d3ee" stop-opacity=".16"/>
-          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="cabFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#4f7cff" stop-opacity=".22"/>
-          <stop offset="100%" stop-color="#4f7cff" stop-opacity=".02"/>
-        </linearGradient>
-      </defs>
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-mask" id="bgMask"></div>
 
-      <!-- 输电铁塔 -->
-      <g stroke="#22d3ee" stroke-opacity=".30" stroke-width="2" fill="none" stroke-linejoin="round">
-        <path d="M250 880 L330 300 L410 880"/>
-        <path d="M298 880 L330 640 L362 880"/>
-        <path d="M286 640 L374 640"/>
-        <path d="M272 740 L388 740"/>
-        <path d="M300 520 L360 520"/>
-        <path d="M286 640 L374 740 M374 640 L286 740" stroke-opacity=".18"/>
-        <path d="M300 520 L360 640 M360 520 L300 640" stroke-opacity=".18"/>
-        <path d="M258 360 L402 360"/>
-        <path d="M276 440 L384 440"/>
-        <path d="M250 880 L410 880"/>
-      </g>
+  <canvas id="wireCanvas"></canvas>
 
-      <!-- 风机（远景） -->
-      <g transform="translate(880 250)" stroke="#22d3ee" stroke-opacity=".20" stroke-width="2.5" stroke-linecap="round" fill="none">
-        <path d="M0 0 V360"/>
-        <path d="M0 0 L0 -100"/>
-        <path d="M0 0 L87 50"/>
-        <path d="M0 0 L-87 50"/>
-        <circle cx="0" cy="0" r="5" fill="#22d3ee" fill-opacity=".25" stroke="none"/>
-      </g>
+  <div class="curtain" id="curtain"></div>
 
-      <!-- 光伏阵列 -->
-      <g transform="translate(560 690) skewX(-22)" fill="url(#panelFill)" stroke="#22d3ee" stroke-opacity=".26" stroke-width="1.6">
-        <rect x="0" y="0" width="200" height="72" rx="4"/>
-        <rect x="0" y="86" width="200" height="72" rx="4"/>
-        <path d="M50 0 V72 M100 0 V72 M150 0 V72 M0 36 H200" stroke-opacity=".14"/>
-        <path d="M50 86 V158 M100 86 V158 M150 86 V158 M0 122 H200" stroke-opacity=".14"/>
-      </g>
+  <main class="stage">
+    <h1 class="title" id="title">能源魔方</h1>
+    <p class="subtitle" id="subtitle">能源魔方智绘模块化场站新生态</p>
+    <p class="tagline" id="tagline">智绘建站</p>
 
-      <!-- 储能柜阵列 -->
-      <g transform="translate(1080 600)">
-        <g fill="url(#cabFill)" stroke="#22d3ee" stroke-opacity=".28" stroke-width="1.6">
-          <rect x="0" y="0" width="110" height="250" rx="8"/>
-          <rect x="130" y="0" width="110" height="250" rx="8"/>
-          <rect x="260" y="0" width="110" height="250" rx="8"/>
-        </g>
-        <g fill="#22d3ee" fill-opacity=".8">
-          <circle cx="24" cy="28" r="4"/>
-          <circle cx="154" cy="28" r="4"/>
-          <circle cx="284" cy="28" r="4"/>
-        </g>
-        <g stroke="#22d3ee" stroke-opacity=".14" stroke-width="1">
-          <path d="M0 70 H110 M0 150 H110 M0 200 H110"/>
-          <path d="M130 70 H240 M130 150 H240 M130 200 H240"/>
-          <path d="M260 70 H370 M260 150 H370 M260 200 H370"/>
-        </g>
-      </g>
-    </svg>
+    <nav class="actions" id="actions" aria-label="主导航">
+      <a class="pill" href="intro.html">项目介绍</a>
+      <a class="pill" href="devices.html">设备清单</a>
+      <a class="pill" href="#">加入我们</a>
+    </nav>
 
-    <div class="bg-grid"></div>
-    <div class="bg-glow"></div>
-    <div class="scanline"></div>
-    <div class="bg-vignette"></div>
-  </div>
+    <div class="social" id="social" aria-label="快捷入口">
+      <a class="icon-btn" href="devices.html" title="设备清单" aria-label="设备清单">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4V5zm2 2v10h12V7H6zm1 2h4v2H7V9zm0 4h4v2H7v-2zm6-4h3v6h-3V9z"/></svg>
+      </a>
+      <a class="icon-btn" href="intro.html" title="项目介绍" aria-label="项目介绍">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6L12 2z"/></svg>
+      </a>
+      <a class="icon-btn" href="#" title="GitHub" aria-label="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 7.76c.85 0 1.7.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      </a>
+      <a class="icon-btn" href="#" title="联系邮箱" aria-label="联系邮箱">
+        <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3V5zm2 2v.4l7 4.6 7-4.6V7H5zm0 2.8V17h14V9.8l-7 4.6-7-4.6z"/></svg>
+      </a>
+    </div>
+  </main>
 
-  <!-- 页面 -->
-  <div class="page">
-    <header class="topbar">
-      <div class="brand">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <polygon points="32,6 58,20 32,34 6,20" fill="#22d3ee" fill-opacity=".9"/>
-          <polygon points="6,20 32,34 32,58 6,44" fill="#22d3ee" fill-opacity=".45"/>
-          <polygon points="58,20 32,34 32,58 58,44" fill="#4f7cff" fill-opacity=".62"/>
-        </svg>
-        <span>能源魔方</span>
-      </div>
-      <div class="status"><i class="dot"></i>设备信息平台</div>
-    </header>
+<script>
+(() => {
+  /* =========================================================
+     1. 3D 模型尺寸与顶点（正面带门在 z = -D 一侧，面向观众）
+     ========================================================= */
+  const L = 1.6, H = 0.725, D = 0.675;
+  const BL = L + 0.12, BH = 0.11, BD = D + 0.08;
+  const TX = 0.75, TH = 0.22, TZ = 0.36;
 
-    <main class="hero">
-      <div class="badge">扫码即见 · 设备全生命周期信息</div>
-      <h1>能源魔方</h1>
-      <p class="en">Energy Cube</p>
-      <p class="desc">扫描设备二维码，即可查看出厂时间、设备型号、规格参数等完整信息。</p>
+  // 主体 8 点
+  const b0 = [-L, -H, -D], b1 = [ L, -H, -D], b2 = [ L, -H,  D], b3 = [-L, -H,  D];
+  const t0 = [-L,  H, -D], t1 = [ L,  H, -D], t2 = [ L,  H,  D], t3 = [-L,  H,  D];
 
-       <div class="actions">
-        <a class="btn btn-primary" href="intro.html">项目介绍</a>
-        <a class="btn btn-ghost" href="devices.html">设备清单</a>
-        <a class="btn btn-ghost" href="#">加入我们</a>
-      </div>
-    </main>
+  // 底座 8 点
+  const db0 = [-BL, -H - BH, -BD], db1 = [ BL, -H - BH, -BD];
+  const db2 = [ BL, -H - BH,  BD], db3 = [-BL, -H - BH,  BD];
+  const dt0 = [-BL, -H, -BD],      dt1 = [ BL, -H, -BD];
+  const dt2 = [ BL, -H,  BD],      dt3 = [-BL, -H,  BD];
 
-    <footer class="foot">© 2026 能源魔方 · 设备信息一码直达</footer>
-  </div>
+  // 顶部通风箱 8 点
+  const cb0 = [-TX, H, -TZ], cb1 = [ TX, H, -TZ], cb2 = [ TX, H, TZ], cb3 = [-TX, H, TZ];
+  const ct0 = [-TX, H + TH, -TZ], ct1 = [ TX, H + TH, -TZ];
+  const ct2 = [ TX, H + TH,  TZ], ct3 = [-TX, H + TH,  TZ];
 
-  <script>
-    // 暂时阻止 # 链接跳转，后续接入真实页面时删掉即可
-    document.querySelectorAll('a[href="#"]').forEach(a => {
-      a.addEventListener('click', e => e.preventDefault());
+  /* =========================================================
+     2. 外壳面（按外法线顶点顺序）
+     ========================================================= */
+  const faces = [];
+  function addFace(pts, paletteKey) {
+    faces.push({ pts, paletteKey });
+  }
+
+  // 主体：前面 z=-D，右面 x=+L，顶面 y=+H
+  addFace([b1, b0, t0, t1], "bodyFront"); // 前面（z=-D）
+  addFace([b3, b2, t2, t3], "bodyBack");  // 后面（z=+D）
+  addFace([b0, b3, t3, t0], "bodyLeft");  // 左面
+  addFace([b2, b1, t1, t2], "bodyRight"); // 右面
+  addFace([t3, t2, t1, t0], "bodyTop");   // 顶面
+  addFace([b0, b1, b2, b3], "bodyBottom");// 底面
+
+  // 底座
+  addFace([db1, db0, dt0, dt1], "baseFront");
+  addFace([db3, db2, dt2, dt3], "baseBack");
+  addFace([db0, db3, dt3, dt0], "baseLeft");
+  addFace([db2, db1, dt1, dt2], "baseRight");
+  addFace([dt3, dt2, dt1, dt0], "baseTop");
+
+  // 顶部通风箱
+  addFace([cb1, cb0, ct0, ct1], "boxFront");
+  addFace([cb3, cb2, ct2, ct3], "boxBack");
+  addFace([cb0, cb3, ct3, ct0], "boxLeft");
+  addFace([cb2, cb1, ct1, ct2], "boxRight");
+  addFace([ct3, ct2, ct1, ct0], "boxTop");
+
+  /* 浅色柔和面配色（冰蓝白 / 浅灰青） */
+  const palette = {
+    bodyFront:  { top: "rgba(224,247,255,", bottom: "rgba(166,222,248,", aTop: 0.36, aBottom: 0.27 },
+    bodyBack:   { top: "rgba(190,232,250,", bottom: "rgba(130,190,226,", aTop: 0.32, aBottom: 0.30 },
+    bodyLeft:   { top: "rgba(160,210,238,", bottom: "rgba(104,164,204,", aTop: 0.34, aBottom: 0.36 },
+    bodyRight:  { top: "rgba(184,228,250,", bottom: "rgba(118,182,224,", aTop: 0.35, aBottom: 0.41 },
+    bodyTop:    { top: "rgba(244,253,255,", bottom: "rgba(202,238,252,", aTop: 0.46, aBottom: 0.34 },
+    bodyBottom: { top: "rgba(150,195,220,", bottom: "rgba(95,140,170,",  aTop: 0.24, aBottom: 0.26 },
+
+    baseFront:  { top: "rgba(162,204,230,", bottom: "rgba(104,152,186,", aTop: 0.34, aBottom: 0.30 },
+    baseBack:   { top: "rgba(140,186,214,", bottom: "rgba(90,136,168,",  aTop: 0.28, aBottom: 0.28 },
+    baseLeft:   { top: "rgba(136,180,208,", bottom: "rgba(86,130,162,",  aTop: 0.30, aBottom: 0.32 },
+    baseRight:  { top: "rgba(138,184,214,", bottom: "rgba(84,130,164,",  aTop: 0.34, aBottom: 0.36 },
+    baseTop:    { top: "rgba(194,228,246,", bottom: "rgba(148,198,228,", aTop: 0.36, aBottom: 0.30 },
+
+    boxFront:   { top: "rgba(232,250,255,", bottom: "rgba(186,230,250,", aTop: 0.40, aBottom: 0.34 },
+    boxBack:    { top: "rgba(210,240,252,", bottom: "rgba(160,212,240,", aTop: 0.32, aBottom: 0.32 },
+    boxLeft:    { top: "rgba(196,234,250,", bottom: "rgba(142,198,228,", aTop: 0.34, aBottom: 0.36 },
+    boxRight:   { top: "rgba(200,238,252,", bottom: "rgba(150,205,235,", aTop: 0.38, aBottom: 0.38 },
+    boxTop:     { top: "rgba(250,254,255,", bottom: "rgba(220,244,255,", aTop: 0.46, aBottom: 0.38 }
+  };
+
+  /* =========================================================
+     3. 结构线条（门、百叶在面向观众的 z=-D 和 x=+L 一侧）
+     ========================================================= */
+  const segments = [];
+  function addSeg(p1, p2, kind, tier) {
+    segments.push({
+      p1, p2, kind, tier,
+      delay: tier * 115 + Math.random() * 150,
+      flyDur: 800 + Math.random() * 240,
+      angleBias: (Math.random() - 0.5) * 0.7,
+      distBias: 0.86 + Math.random() * 0.22
     });
-  </script>
+  }
+
+  // 主体 12 条主棱
+  addSeg(b0, b1, "frame", 0); addSeg(b1, b2, "frame", 0);
+  addSeg(b2, b3, "frame", 0); addSeg(b3, b0, "frame", 0);
+  addSeg(t0, t1, "frame", 0); addSeg(t1, t2, "frame", 0);
+  addSeg(t2, t3, "frame", 0); addSeg(t3, t0, "frame", 0);
+  addSeg(b0, t0, "frame", 0); addSeg(b1, t1, "frame", 0);
+  addSeg(b2, t2, "frame", 0); addSeg(b3, t3, "frame", 0);
+
+  // 底座线框
+  addSeg(db0, db1, "base", 0); addSeg(db1, db2, "base", 0);
+  addSeg(db2, db3, "base", 0); addSeg(db3, db0, "base", 0);
+  addSeg(dt0, dt1, "base", 1); addSeg(dt1, dt2, "base", 1);
+  addSeg(dt2, dt3, "base", 1); addSeg(dt3, dt0, "base", 1);
+  addSeg(db0, dt0, "base", 0); addSeg(db1, dt1, "base", 0);
+  addSeg(db2, dt2, "base", 0); addSeg(db3, dt3, "base", 0);
+
+  // 模块化分段（两处分缝）
+  [-0.55, 0.55].forEach(x => {
+    addSeg([x, -H, -D], [x,  H, -D], "frame", 1);
+    addSeg([x, -H,  D], [x,  H,  D], "frame", 1);
+    addSeg([x,  H, -D], [x,  H,  D], "frame", 1);
+    addSeg([x, -H, -D], [x, -H,  D], "frame", 1);
+  });
+
+  // 顶部通风箱线框
+  addSeg(cb0, cb1, "box", 1); addSeg(cb1, cb2, "box", 1);
+  addSeg(cb2, cb3, "box", 1); addSeg(cb3, cb0, "box", 1);
+  addSeg(ct0, ct1, "box", 1); addSeg(ct1, ct2, "box", 1);
+  addSeg(ct2, ct3, "box", 1); addSeg(ct3, ct0, "box", 1);
+  addSeg(cb0, ct0, "box", 1); addSeg(cb1, ct1, "box", 1);
+  addSeg(cb2, ct2, "box", 1); addSeg(cb3, ct3, "box", 1);
+
+  // 避雷针
+  addSeg([-1.25, H, -0.35], [-1.25, H + 0.52, -0.35], "box", 1);
+  addSeg([ 1.25, H, -0.35], [ 1.25, H + 0.52, -0.35], "box", 1);
+
+  // 正面（z = -D）双开检修门
+  const fz = -D - 0.006;
+  const dx0 = -1.05, dx1 = -0.15, dy0 = -H + 0.16, dy1 = H - 0.16;
+  addSeg([dx0, dy0, fz], [dx1, dy0, fz], "door", 2);
+  addSeg([dx1, dy0, fz], [dx1, dy1, fz], "door", 2);
+  addSeg([dx1, dy1, fz], [dx0, dy1, fz], "door", 2);
+  addSeg([dx0, dy1, fz], [dx0, dy0, fz], "door", 2);
+  const dmx = (dx0 + dx1) / 2;
+  addSeg([dmx, dy0, fz], [dmx, dy1, fz], "door", 2);
+  addSeg([dmx - 0.07, 0.02, fz], [dmx - 0.07, -0.12, fz], "door", 2);
+  addSeg([dmx + 0.07, 0.02, fz], [dmx + 0.07, -0.12, fz], "door", 2);
+
+  // 正面右侧控制面板 / 观察窗
+  const px0 = 0.15, px1 = 1.1, py0 = -0.18, py1 = 0.42;
+  addSeg([px0, py0, fz], [px1, py0, fz], "door", 2);
+  addSeg([px1, py0, fz], [px1, py1, fz], "door", 2);
+  addSeg([px1, py1, fz], [px0, py1, fz], "door", 2);
+  addSeg([px0, py1, fz], [px0, py0, fz], "door", 2);
+
+  // 正面右下方百叶格栅
+  for (let i = 0; i < 5; i++) {
+    const y = -0.45 + i * 0.13;
+    addSeg([0.22, y, fz], [1.02, y, fz], "louver", 3);
+  }
+
+  // 右侧面（x = +L）百叶
+  const sx = L + 0.006;
+  for (let i = 0; i < 4; i++) {
+    const y = -0.28 + i * 0.16;
+    addSeg([sx, y, -0.42], [sx, y, 0.42], "louver", 3);
+  }
+
+  // 能量母线（点亮内部 / 外壳表面能量线）
+  addSeg([-1.15, 0.10, -D - 0.007], [0.95, 0.10, -D - 0.007], "energy", 4);
+  addSeg([-1.15, 0.26, -D - 0.007], [0.95, 0.26, -D - 0.007], "energy", 4);
+  addSeg([0.34, 0.10, -D - 0.007], [0.34, 0.48, -D - 0.007], "energy", 4);
+  addSeg([0.62, 0.10, -D - 0.007], [0.62, 0.48, -D - 0.007], "energy", 4);
+
+  /* =========================================================
+     4. 3D 变换与投影
+     ========================================================= */
+  function transformPoint(p, yaw, pitch) {
+    const [x, y, z] = p;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = x * cy - z * sy;
+    const z1 = x * sy + z * cy;
+    const y2 = y * cp + z1 * sp;
+    const z2 = -y * sp + z1 * cp;
+    return { x: x1, y: y2, z: z2 };
+  }
+
+  function projectPoint(p, cam) {
+    const t = transformPoint(p, cam.yaw, cam.pitch);
+    const f = cam.persp / (cam.persp + t.z);
+    return {
+      x: cam.cx + t.x * cam.scale * f,
+      y: cam.cy - t.y * cam.scale * f,
+      z: t.z
+    };
+  }
+
+  function faceNormal(quad) {
+    const [a, b, c] = quad;
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    return [
+      u[1] * v[2] - u[2] * v[1],
+      u[2] * v[0] - u[0] * v[2],
+      u[0] * v[1] - u[1] * v[0]
+    ];
+  }
+
+  function rotateNormal(n, yaw, pitch) {
+    const [x, y, z] = n;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = x * cy - z * sy;
+    const z1 = x * sy + z * cy;
+    const z2 = -y * sp + z1 * cp;
+    return { x: x1, y: y * cp + z1 * sp, z: z2 };
+  }
+
+  /* =========================================================
+     5. Canvas 尺寸与目标位置（底部严格落在 1/3 处）
+     ========================================================= */
+  const canvas = document.getElementById("wireCanvas");
+  const ctx = canvas.getContext("2d");
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  let W = window.innerWidth;
+  let H = window.innerHeight;
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    document.documentElement.style.setProperty("--app-h", H + "px");
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function getTargetCam() {
+    const yaw = -0.52;
+    const pitch = 0.27;
+    const scale = Math.min(W * 0.19, H * 0.082);
+    // 求所有底部最低点投影后的最大向下偏移
+    const bottomPts = [
+      db0, db1, db2, db3,
+      b0, b1, b2, b3
+    ];
+    let maxYOffset = 0;
+    bottomPts.forEach(p => {
+      const t = transformPoint(p, yaw, pitch);
+      const f = 6.2 / (6.2 + t.z);
+      const sy = -t.y * scale * f;
+      if (sy > maxYOffset) maxYOffset = sy;
+    });
+    const cy = H * 0.33 - maxYOffset;
+    return { cx: W / 2, cy, scale, yaw, pitch, persp: 6.2 };
+  }
+
+  function getAssembleCam(rawProgress) {
+    const target = getTargetCam();
+    const e = easeInOutCubic(rawProgress);
+    const cx = W / 2;
+    const cy = H * 0.45;
+    const scale = target.scale * 1.16 * (0.86 + 0.14 * e);
+    const yaw = -0.92 + (target.yaw + 0.92) * e;
+    const pitch = 0.44 + (target.pitch - 0.44) * e;
+    return { cx, cy, scale, yaw, pitch, persp: 6.2 };
+  }
+
+  function lerpCam(a, b, t) {
+    return {
+      cx: a.cx + (b.cx - a.cx) * t,
+      cy: a.cy + (b.cy - a.cy) * t,
+      scale: a.scale + (b.scale - a.scale) * t,
+      yaw: a.yaw + (b.yaw - a.yaw) * t,
+      pitch: a.pitch + (b.pitch - a.pitch) * t,
+      persp: 6.2
+    };
+  }
+
+  /* =========================================================
+     6. 缓动与时间轴
+     ========================================================= */
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+  const easeInOutCubic = t => {
+    t = clamp(t, 0, 1);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  };
+
+  const assembleDur = 2150;
+
+  const T = {
+    blackHold: 520,
+    drawStart: 520,
+    assembleEnd: 520 + assembleDur,   // 2670
+    riseStart: 2790,
+    riseDur: 820,
+    riseEnd: 3610,
+    bgStart: 940,
+    textStart: 3440
+  };
+
+  /* =========================================================
+     7. 绘制逻辑
+     ========================================================= */
+  function drawFaces(cam, faceOpacity) {
+    if (faceOpacity <= 0.001) return;
+
+    const visible = [];
+    faces.forEach(f => {
+      const n = faceNormal(f.pts);
+      const rn = rotateNormal(n, cam.yaw, cam.pitch);
+      // 背面剔除：朝向相机的法线 z 分量应 < 0
+      if (rn.z >= -0.02) return;
+
+      const proj = f.pts.map(p => projectPoint(p, cam));
+      const avgZ = proj.reduce((s, p) => s + p.z, 0) / proj.length;
+      visible.push({ f, proj, avgZ });
+    });
+
+    // 远的先画
+    visible.sort((a, b) => b.avgZ - a.avgZ);
+
+    visible.forEach(item => {
+      const { f, proj } = item;
+      const pal = palette[f.paletteKey] || palette.bodyFront;
+
+      const xs = proj.map(p => p.x);
+      const ys = proj.map(p => p.y);
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+
+      const g = ctx.createLinearGradient(minX, minY, maxX, maxY);
+      const a1 = (pal.aTop * faceOpacity).toFixed(3);
+      const a2 = (pal.aBottom * faceOpacity).toFixed(3);
+      g.addColorStop(0, pal.top + a1 + ")");
+      g.addColorStop(1, pal.bottom + a2 + ")");
+
+      ctx.beginPath();
+      ctx.moveTo(proj[0].x, proj[0].y);
+      for (let i = 1; i < proj.length; i++) {
+        ctx.lineTo(proj[i].x, proj[i].y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = g;
+      ctx.fill();
+
+      // 极细的柔和边缘
+      ctx.strokeStyle = `rgba(232,251,255,${(0.34 * faceOpacity).toFixed(3)})`;
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    });
+  }
+
+  function drawSegments(t, cam, clarity) {
+    const baseGlow = 3 + clarity * 6;
+
+    segments.forEach((seg, idx) => {
+      const pRaw = (t - T.drawStart - seg.delay) / seg.flyDur;
+      if (pRaw <= 0) return;
+
+      const p = clamp(pRaw, 0, 1);
+      const flyEase = easeOutCubic(p);
+      const drawP = easeOutCubic(clamp((p - 0.1) / 0.9, 0, 1));
+
+      // 目标投影
+      const pa = projectPoint(seg.p1, cam);
+      const pb = projectPoint(seg.p2, cam);
+
+      // 从屏幕外向内飞的偏移方向
+      const mx = (pa.x + pb.x) / 2;
+      const my = (pa.y + pb.y) / 2;
+      let dx = mx - W / 2;
+      let dy = my - H / 2;
+      let len = Math.hypot(dx, dy) || 1;
+      dx /= len; dy /= len;
+
+      // 加一点角度散开
+      const ang = seg.angleBias;
+      const ca = Math.cos(ang), sa = Math.sin(ang);
+      const rdx = dx * ca - dy * sa;
+      const rdy = dx * sa + dy * ca;
+
+      const offDist = Math.max(W, H) * seg.distBias;
+      const remain = 1 - flyEase;
+      const offX = rdx * offDist * remain;
+      const offY = rdy * offDist * remain;
+
+      const ax = pa.x + offX;
+      const ay = pa.y + offY;
+      const bx = pb.x + offX;
+      const by = pb.y + offY;
+
+      const ex = ax + (bx - ax) * drawP;
+      const ey = ay + (by - ay) * drawP;
+
+      // 颜色与线宽
+      let stroke, lw = 1.35 + clarity * 0.45, glow = baseGlow;
+
+      if (seg.kind === "frame") {
+        stroke = `rgba(238,251,255,${0.80 + clarity * 0.18})`;
+        lw = 1.55 + clarity * 0.55;
+      } else if (seg.kind === "base") {
+        stroke = `rgba(175,226,246,${0.68 + clarity * 0.25})`;
+        lw = 1.3 + clarity * 0.4;
+      } else if (seg.kind === "box") {
+        stroke = `rgba(218,246,255,${0.75 + clarity * 0.22})`;
+        lw = 1.35 + clarity * 0.45;
+      } else if (seg.kind === "door") {
+        stroke = `rgba(214,244,255,${0.62 + clarity * 0.32})`;
+        lw = 1.15 + clarity * 0.35;
+      } else if (seg.kind === "louver") {
+        stroke = `rgba(182,232,252,${0.58 + clarity * 0.34})`;
+        lw = 1.0 + clarity * 0.3;
+      } else { // energy
+        stroke = `rgba(126,242,255,${0.78 + clarity * 0.22})`;
+        lw = 1.35 + clarity * 0.5;
+        glow = baseGlow + 4;
+      }
+
+      const alphaScale = clamp(pRaw * 1.6, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = alphaScale;
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lw;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.shadowColor = seg.kind === "energy"
+        ? "rgba(34,211,238,0.95)"
+        : "rgba(34,211,238,0.62)";
+      ctx.shadowBlur = glow;
+
+      // 飞行尾迹（向外拖出的淡淡光束）
+      if (p < 0.98) {
+        const tailLen = 46 + 60 * (1 - p);
+        const tx = ex + rdx * tailLen;
+        const ty = ey + rdy * tailLen;
+        const trailGrad = ctx.createLinearGradient(ex, ey, tx, ty);
+        trailGrad.addColorStop(0, `rgba(160,244,255,${0.42 * (1 - p)})`);
+        trailGrad.addColorStop(1, "rgba(160,244,255,0)");
+        ctx.strokeStyle = trailGrad;
+        ctx.lineWidth = lw * 0.9;
+        ctx.beginPath();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        // 恢复主线样式
+        ctx.strokeStyle = stroke;
+        ctx.shadowColor = seg.kind === "energy"
+          ? "rgba(34,211,238,0.95)"
+          : "rgba(34,211,238,0.62)";
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+
+      // 落位 / 飞行端点微光
+      if (p < 1) {
+        ctx.fillStyle = "rgba(210,252,255,0.95)";
+        ctx.beginPath();
+        ctx.arc(ex, ey, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+  }
+
+  function drawGroundGlow(cam, rise) {
+    if (rise < 0.6) return;
+    const alpha = (rise - 0.6) / 0.4;
+    const p = projectPoint([0, -H - BH - 0.02, 0], cam);
+    const rx = cam.scale * 2.25;
+    const ry = rx * 0.22;
+
+    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rx);
+    g.addColorStop(0, `rgba(34,211,238,${0.22 * alpha})`);
+    g.addColorStop(0.55, `rgba(79,124,255,${0.08 * alpha})`);
+    g.addColorStop(1, "rgba(34,211,238,0)");
+
+    ctx.save();
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /* =========================================================
+     8. 主循环
+     ========================================================= */
+  const startTime = performance.now();
+  let bgShown = false;
+  let textShown = false;
+
+  function render(now) {
+    const t = now - startTime;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // 开场黑幕淡出
+    if (t > 360) {
+      document.getElementById("curtain").classList.add("lift");
+    }
+
+    // 背景淡入
+    if (!bgShown && t >= T.bgStart) {
+      bgShown = true;
+      document.getElementById("bgLayer").classList.add("visible");
+      document.getElementById("bgMask").classList.add("visible");
+    }
+
+    // 计算当前相机
+    const target = getTargetCam();
+    const assembleRaw = clamp((t - T.drawStart) / assembleDur, 0, 1);
+    const riseRaw = clamp((t - T.riseStart) / T.riseDur, 0, 1);
+    const riseEase = easeInOutCubic(riseRaw);
+
+    let cam;
+    if (t < T.riseStart) {
+      cam = getAssembleCam(assembleRaw);
+    } else {
+      const startCam = getAssembleCam(1);
+      cam = lerpCam(startCam, target, riseEase);
+    }
+
+    // 清晰度随组装与上升加深
+    const clarity = clamp(0.55 + 0.2 * assembleRaw + 0.25 * riseEase, 0, 1);
+
+    // 外壳面显现
+    const faceReveal = easeOutCubic(clamp((assembleRaw - 0.38) / 0.62, 0, 1));
+    const faceOpacity = faceReveal * (0.86 + 0.14 * clarity);
+
+    if (t >= T.drawStart) {
+      // 背后柔光
+      const pCenter = projectPoint([0, 0, 0], cam);
+      const glowR = cam.scale * 3.4;
+      const bgGlow = ctx.createRadialGradient(
+        pCenter.x, pCenter.y, 2,
+        pCenter.x, pCenter.y, glowR
+      );
+      bgGlow.addColorStop(0, `rgba(120,220,255,${0.11 + 0.06 * clarity})`);
+      bgGlow.addColorStop(0.5, `rgba(79,124,255,${0.05 + 0.03 * clarity})`);
+      bgGlow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = bgGlow;
+      ctx.beginPath();
+      ctx.arc(pCenter.x, pCenter.y, glowR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 1) 外壳面
+      drawFaces(cam, faceOpacity);
+
+      // 2) 线条
+      drawSegments(t, cam, clarity);
+
+      // 3) 地面柔光
+      drawGroundGlow(cam, riseEase);
+    }
+
+    // 文字依次出现
+    if (!textShown && t >= T.textStart) {
+      textShown = true;
+      document.getElementById("title").classList.add("show");
+      setTimeout(() => document.getElementById("subtitle").classList.add("show"), 100);
+      setTimeout(() => document.getElementById("tagline").classList.add("show"), 190);
+      setTimeout(() => document.getElementById("actions").classList.add("show"), 330);
+      setTimeout(() => document.getElementById("social").classList.add("show"), 460);
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  // 阻止空链接跳转
+  document.querySelectorAll('a[href="#"]').forEach(a => {
+    a.addEventListener("click", e => e.preventDefault());
+  });
+
+  requestAnimationFrame(render);
+})();
+</script>
 
 </body>
 </html>
