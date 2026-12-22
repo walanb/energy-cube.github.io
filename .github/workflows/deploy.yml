@@ -30,7 +30,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: .   # 静态站点根目录，你的 HTML/JS 文件都在这里
 
       - name: Deploy to GitHub Pages
         id: deployment
