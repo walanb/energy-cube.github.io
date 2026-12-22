@@ -10,7 +10,6 @@
     --blue:#4f7cff;
     --text:#f4f8ff;
     --muted:rgba(230,241,255,.78);
-    /* 背景图：默认先用网格图，换成实拍图时改成 url('images/bg.jpg') */
     --bg-image: url('images/bg-grid.svg');
   }
 
@@ -39,7 +38,7 @@
   }
   .bg-layer.visible{opacity:1;}
 
-  /* 低透明度黑色遮挡：让背景图仍可见，但保证文字和线框清晰 */
+  /* 低透明度黑色遮挡 */
   .bg-mask{
     position:fixed;
     inset:0;
@@ -74,7 +73,7 @@
   }
   .curtain.lift{opacity:0;}
 
-  /* 前景内容：从简笔画下方开始紧凑排列 */
+  /* 前景内容 */
   .content{
     position:relative;
     z-index:4;
@@ -172,7 +171,7 @@
     box-shadow:0 8px 24px rgba(34,211,238,.22);
   }
 
-  /* 底部图标 */
+  /* 底部静态装饰图标（不可交互） */
   .social{
     display:flex;
     align-items:center;
@@ -184,26 +183,21 @@
   }
   .social.show{opacity:1;transform:translateY(0);}
 
-  .icon-btn{
+  .icon-static{
     width:32px;
     height:32px;
     border-radius:50%;
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    color:rgba(255,255,255,.82);
-    background:rgba(255,255,255,.08);
-    border:1px solid rgba(255,255,255,.16);
-    text-decoration:none;
-    transition:all .22s ease;
+    color:rgba(255,255,255,.72);
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14);
+    cursor:default;
+    user-select:none;
+    pointer-events:none;
   }
-  .icon-btn:hover{
-    background:rgba(34,211,238,.18);
-    border-color:rgba(34,211,238,.65);
-    color:#fff;
-    transform:translateY(-2px);
-  }
-  .icon-btn svg{width:15px;height:15px;fill:currentColor;}
+  .icon-static svg{width:15px;height:15px;fill:currentColor;}
 
   @media (max-width:560px){
     .content{padding-top:35vh;}
@@ -231,31 +225,26 @@
       <a class="pill" href="#">加入我们</a>
     </nav>
 
-    <div class="social" id="social" aria-label="快捷入口">
-      <a class="icon-btn" href="devices.html" title="设备清单" aria-label="设备清单">
+    <!-- 仅作装饰，不可交互 -->
+    <div class="social" id="social" aria-hidden="true">
+      <span class="icon-static">
         <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4V5zm2 2v10h12V7H6zm1 2h4v2H7V9zm0 4h4v2H7v-2zm6-4h3v6h-3V9z"/></svg>
-      </a>
-      <a class="icon-btn" href="intro.html" title="项目介绍" aria-label="项目介绍">
+      </span>
+      <span class="icon-static">
         <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6L12 2z"/></svg>
-      </a>
-      <a class="icon-btn" href="#" title="GitHub" aria-label="GitHub">
+      </span>
+      <span class="icon-static">
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 7.76c.85 0 1.7.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-      </a>
-      <a class="icon-btn" href="#" title="联系邮箱" aria-label="联系邮箱">
+      </span>
+      <span class="icon-static">
         <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3V5zm2 2v.4l7 4.6 7-4.6V7H5zm0 2.8V17h14V9.8l-7 4.6-7-4.6z"/></svg>
-      </a>
+      </span>
     </div>
   </main>
 
 <script>
 (() => {
-  /* ========== 模型构建：三个模块化舱体 + 底座 + 顶箱 ========== */
-  const model = {
-    faces: [],   // 外壳面
-    edges: [],   // 结构线
-    details: [], // 门、百叶、母线等细节线
-    allPoints: []
-  };
+  const model = { faces: [], edges: [], details: [], allPoints: [] };
 
   function addBox(cx, cy, cz, w, h, d, opt = {}) {
     const hw = w / 2, hh = h / 2, hd = d / 2;
@@ -271,16 +260,14 @@
     ];
     model.allPoints.push(...pts);
 
-    const faceDefs = [
+    [
       { idx: [0,1,2,3], type: 'bottom' },
       { idx: [4,5,6,7], type: 'top' },
       { idx: [0,1,5,4], type: 'back' },
       { idx: [2,3,7,6], type: 'front' },
       { idx: [0,3,7,4], type: 'left' },
       { idx: [1,2,6,5], type: 'right' }
-    ];
-
-    faceDefs.forEach(f => {
+    ].forEach(f => {
       model.faces.push({
         points: f.idx.map(i => pts[i]),
         type: f.type,
@@ -289,20 +276,18 @@
       });
     });
 
-    const pairs = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-    pairs.forEach(([a,b]) => {
-      model.edges.push({
-        p1: pts[a], p2: pts[b],
-        layer: opt.layer ?? 0,
-        module: opt.module ?? 0
+    [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]
+      .forEach(([a,b]) => {
+        model.edges.push({
+          p1: pts[a], p2: pts[b],
+          layer: opt.layer ?? 0,
+          module: opt.module ?? 0
+        });
       });
-    });
   }
 
-  // 三个模块化舱体
   [-1.08, 0, 1.08].forEach((x, i) => {
     addBox(x, 0, 0, 1.02, 1.36, 1.28, { module: i, layer: i === 0 ? 0 : 1, alphaMul: 1 });
-    // 模块分段环（更明显的拼装感）
     const zf = 0.645;
     model.details.push(
       { p1: [x - 0.51, -0.68, zf], p2: [x - 0.51, 0.68, zf], layer: 2, module: i },
@@ -310,19 +295,15 @@
     );
   });
 
-  // 底座槽钢
   addBox(0, -0.78, 0, 3.42, 0.14, 1.52, { module: 0, layer: 1, alphaMul: 0.9 });
-  // 顶部通风/设备箱
   addBox(0, 0.80, 0, 2.15, 0.20, 0.82, { module: 1, layer: 2, alphaMul: 0.85 });
 
-  // 避雷针
   [[-1.28, 0.90, -0.28], [1.28, 0.90, -0.28]].forEach(p => {
     const p2 = [p[0], 1.34, p[2]];
     model.details.push({ p1: p, p2: p2, layer: 5, module: 0 });
     model.allPoints.push(p, p2);
   });
 
-  // 正面检修门（左侧模块）
   const zFront = 0.646;
   const doorX0 = -1.52, doorX1 = -0.66, doorY0 = -0.44, doorY1 = 0.40;
   [
@@ -335,7 +316,6 @@
     [[-1.01, 0.0, zFront], [-1.01, -0.13, zFront]]
   ].forEach(([p1, p2]) => model.details.push({ p1, p2, layer: 3, module: 0 }));
 
-  // 中间模块控制面板
   const panelX0 = -0.30, panelX1 = 0.30, panelY0 = -0.18, panelY1 = 0.30;
   [
     [[panelX0, panelY0, zFront], [panelX1, panelY0, zFront]],
@@ -344,15 +324,11 @@
     [[panelX0, panelY1, zFront], [panelX0, panelY0, zFront]]
   ].forEach(([p1, p2]) => model.details.push({ p1, p2, layer: 3, module: 1 }));
 
-  // 右侧模块百叶格栅
   for (let i = 0; i < 5; i++) {
     const y = -0.34 + i * 0.13;
-    model.details.push({
-      p1: [0.72, y, zFront], p2: [1.46, y, zFront], layer: 3, module: 2
-    });
+    model.details.push({ p1: [0.72, y, zFront], p2: [1.46, y, zFront], layer: 3, module: 2 });
   }
 
-  // 内部能量母线示意
   [
     [[-1.42, 0.06, 0], [1.42, 0.06, 0]],
     [[-1.42, 0.20, 0], [1.42, 0.20, 0]],
@@ -360,7 +336,6 @@
     [[0.52, -0.52, 0], [0.52, 0.52, 0]]
   ].forEach(([p1, p2]) => model.details.push({ p1, p2, layer: 4, module: 1 }));
 
-  // 给线条分配动画时间
   const drawDuration = 1900;
   model.edges.concat(model.details).forEach((seg, idx) => {
     const base = (seg.layer || 0) * 250 + (seg.module || 0) * 150 + (idx % 5) * 45;
@@ -368,7 +343,6 @@
     seg.dur = 430 + Math.random() * 240;
   });
 
-  /* ========== 投影与工具函数 ========== */
   const PERSP = 6.2;
   function project(p, yaw, pitch, scale, cx, cy) {
     const [x, y, z] = p;
@@ -386,7 +360,6 @@
   const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
   const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  /* ========== 外壳面颜色 ========== */
   const facePalette = {
     top:    [225, 250, 255, 0.25],
     front:  [175, 232, 255, 0.20],
@@ -396,7 +369,6 @@
     bottom: [100, 160, 210, 0.06]
   };
 
-  /* ========== Canvas 与布局 ========== */
   const canvas = document.getElementById('wireCanvas');
   const ctx = canvas.getContext('2d');
   let W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -416,7 +388,6 @@
   function computeTarget() {
     const yawT = -0.62, pitchT = 0.28;
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-
     model.allPoints.forEach(p => {
       const pr = project(p, yawT, pitchT, 1, 0, 0);
       if (pr.x < minX) minX = pr.x;
@@ -424,16 +395,11 @@
       if (pr.y < minY) minY = pr.y;
       if (pr.y > maxY) maxY = pr.y;
     });
-
-    const rawW = maxX - minX;
-    const rawH = maxY - minY;
-
-    // 目标：简笔画整体底部落在屏幕约 1/3 分界线（33.5%）
+    const rawW = maxX - minX, rawH = maxY - minY;
     const bottomY = H * 0.335;
     const targetH = Math.min(H * 0.235, W * 0.34);
     const targetWLimit = W * 0.58;
     const scale = Math.min(targetH / rawH, targetWLimit / rawW);
-
     const cy = bottomY - maxY * scale;
     const cx = W / 2 - ((minX + maxX) / 2) * scale;
     target = { cx, cy, scale };
@@ -442,7 +408,6 @@
   window.addEventListener('resize', resize);
   resize();
 
-  /* ========== 动画时间轴 ========== */
   const T = {
     drawStart: 500,
     drawEnd: 500 + drawDuration,
@@ -464,11 +429,7 @@
     const rise = easeInOutCubic(riseRaw);
     const clarity = rise;
 
-    // 绘制阶段固定居中大图；上升时移到上方头像位置
-    const drawCx = W / 2;
-    const drawCy = H * 0.46;
-    const drawScale = Math.min(W, H) * 0.125;
-
+    const drawCx = W / 2, drawCy = H * 0.46, drawScale = Math.min(W, H) * 0.125;
     const cx = drawCx + (target.cx - drawCx) * rise;
     const cy = drawCy + (target.cy - drawCy) * rise;
     const scale = drawScale + (target.scale - drawScale) * rise;
@@ -477,7 +438,6 @@
     const pitch = 0.28 + (1 - drawRaw) * 0.05;
 
     if (t >= T.drawStart) {
-      // 中心柔光
       const glowR = scale * 3.0;
       const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, glowR);
       grad.addColorStop(0, `rgba(34,211,238,${0.09 + clarity * 0.07})`);
@@ -487,10 +447,7 @@
       ctx.arc(cx, cy, glowR, 0, Math.PI * 2);
       ctx.fill();
 
-      // 外壳面渐显进度
       const faceProgress = easeOutCubic(clamp((drawRaw - 0.12) / 0.72, 0, 1));
-
-      // 计算所有面的投影并按深度排序（远的先画）
       const projectedFaces = model.faces.map(f => {
         const pts = f.points.map(p => project(p, yaw, pitch, scale, cx, cy));
         const avgZ = pts.reduce((s, p) => s + p.z, 0) / pts.length;
@@ -502,7 +459,6 @@
         const baseAlpha = col[3] * (f.alphaMul ?? 1);
         const alpha = baseAlpha * faceProgress * (0.72 + 0.28 * clarity);
         if (alpha <= 0.002) return;
-
         ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
         for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
@@ -511,14 +467,11 @@
         ctx.fill();
       });
 
-      // 结构线与细节线逐条生长
-      const allSegs = model.edges.concat(model.details);
-      allSegs.forEach(seg => {
+      model.edges.concat(model.details).forEach(seg => {
         const local = (t - T.drawStart - seg.start) / seg.dur;
         if (local <= 0) return;
         const p = Math.min(1, local);
         const ep = easeOutCubic(p);
-
         const a = project(seg.p1, yaw, pitch, scale, cx, cy);
         const b = project(seg.p2, yaw, pitch, scale, cx, cy);
         const ex = a.x + (b.x - a.x) * ep;
@@ -566,7 +519,6 @@
         ctx.restore();
       });
 
-      // 上升完成后，底部加柔和倒影光晕
       if (rise > 0.7) {
         const alpha = (rise - 0.7) / 0.3;
         const baseY = target.cy + target.scale * 1.75;
@@ -582,13 +534,11 @@
     }
 
     if (t > 360) document.getElementById('curtain').classList.add('lift');
-
     if (!bgShown && t >= T.bgStart) {
       bgShown = true;
       document.getElementById('bgLayer').classList.add('visible');
       document.getElementById('bgMask').classList.add('visible');
     }
-
     if (!textShown && t >= T.textStart) {
       textShown = true;
       document.getElementById('title').classList.add('show');
