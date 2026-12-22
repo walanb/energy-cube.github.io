@@ -9,24 +9,27 @@
     --cyan:#22d3ee;
     --blue:#4f7cff;
     --text:#f4f8ff;
-    --muted:rgba(230,241,255,.78);
+    --muted:rgba(230,241,255,.76);
+    --line:rgba(126,240,255,.22);
+    --card:rgba(10,16,26,.58);
     --bg-image: url('images/bg-grid.svg');
   }
 
   *{margin:0;padding:0;box-sizing:border-box;}
-  html,body{min-height:100%;}
+  html{scroll-behavior:smooth;}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
     background:#05080f;
     color:var(--text);
     -webkit-font-smoothing:antialiased;
+    line-height:1.8;
   }
 
-  /* 背景图 + 低透明度黑色遮挡（与主页一致） */
+  /* 背景图 + 黑色遮挡 */
   .bg-layer{
     position:fixed;inset:0;z-index:0;
     background-color:#05080f;
-    background-image:var(--bg-image), radial-gradient(ellipse at 50% 35%, #0d1b2e 0%, #05080f 75%);
+    background-image:var(--bg-image), radial-gradient(ellipse at 50% 30%, #0d1b2e 0%, #05080f 75%);
     background-size:cover, cover;
     background-position:center, center;
     background-repeat:no-repeat, no-repeat;
@@ -34,22 +37,25 @@
   .bg-mask{
     position:fixed;inset:0;z-index:1;pointer-events:none;
     background:
-      radial-gradient(ellipse at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.46) 58%, rgba(0,0,0,.72) 100%),
-      linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.46));
+      radial-gradient(ellipse at 50% 35%, rgba(0,0,0,.24) 0%, rgba(0,0,0,.48) 58%, rgba(0,0,0,.74) 100%),
+      linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.50));
   }
 
   .page{
     position:relative;z-index:2;
-    min-height:100vh;
-    max-width:760px;
+    max-width:860px;
     margin:0 auto;
-    padding:28px 20px 48px;
-    display:flex;
-    flex-direction:column;
+    padding:24px 20px 60px;
   }
 
+  /* 顶栏 */
   .topbar{
     display:flex;align-items:center;justify-content:space-between;
+    padding:6px 0 14px;
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(180deg, rgba(5,8,15,.92) 0%, rgba(5,8,15,.68) 70%, transparent 100%);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
   }
   .brand{
     display:flex;align-items:center;gap:10px;
@@ -62,7 +68,7 @@
     text-decoration:none;
     border:1px solid rgba(255,255,255,.30);
     padding:7px 16px;border-radius:999px;
-    background:rgba(10,14,22,.40);
+    background:rgba(10,14,22,.45);
     backdrop-filter:blur(8px);
     transition:all .25s ease;
   }
@@ -72,17 +78,18 @@
     color:#fff;
   }
 
+  /* 首屏标题 */
   .hero{
-    margin-top:14vh;
+    margin-top:34px;
     text-align:center;
   }
   .eyebrow{
-    font-size:11px;letter-spacing:.32em;color:rgba(126,240,255,.82);
+    font-size:11px;letter-spacing:.32em;color:rgba(126,240,255,.85);
     text-transform:uppercase;
   }
   .hero h1{
-    margin-top:14px;
-    font-size:clamp(36px, 8vw, 68px);
+    margin-top:12px;
+    font-size:clamp(34px, 7.2vw, 62px);
     font-weight:600;
     letter-spacing:8px;
     text-indent:8px;
@@ -90,52 +97,301 @@
     color:#fff;
     text-shadow:0 0 28px rgba(34,211,238,.35), 0 3px 18px rgba(0,0,0,.65);
   }
+  .hero-sub{
+    margin-top:12px;
+    font-size:clamp(13px, 2vw, 16px);
+    letter-spacing:3px;
+    color:rgba(210,235,255,.88);
+  }
   .divider{
-    margin:26px auto 0;
+    margin:24px auto 0;
     width:130px;height:1px;
     background:linear-gradient(90deg, transparent, rgba(126,240,255,.85), transparent);
   }
 
-  .intro-card{
-    margin-top:38px;
-    padding:30px 28px;
+  .lead-card{
+    margin-top:28px;
+    padding:24px 24px;
     border-radius:16px;
-    border:1px solid rgba(126,240,255,.26);
-    background:rgba(10,16,26,.55);
+    border:1px solid var(--line);
+    background:var(--card);
     backdrop-filter:blur(10px);
     -webkit-backdrop-filter:blur(10px);
     box-shadow:0 10px 40px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.03);
     position:relative;
     overflow:hidden;
   }
-  .intro-card::before{
+  .lead-card::before{
     content:"";
     position:absolute;top:0;left:0;width:100%;height:1px;
     background:linear-gradient(90deg, transparent, rgba(126,240,255,.55), transparent);
   }
-  .intro-card p{
-    font-size:clamp(15px, 2.2vw, 18px);
-    line-height:2;
-    letter-spacing:2px;
-    color:rgba(236,246,255,.92);
-    text-align:center;
+  .lead-card p{
+    font-size:15px;
+    line-height:1.95;
+    letter-spacing:.6px;
+    color:rgba(236,246,255,.94);
   }
 
+  /* 核心关键词标签 */
+  .chips{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin-top:20px;
+    justify-content:center;
+  }
+  .chip{
+    font-size:12px;letter-spacing:1px;
+    padding:5px 14px;border-radius:999px;
+    color:#9fe8ff;
+    border:1px solid rgba(34,211,238,.38);
+    background:rgba(34,211,238,.10);
+  }
+
+  /* 章节快速导航 */
+  .section-nav{
+    display:flex;gap:8px;
+    overflow-x:auto;
+    margin-top:26px;
+    padding:4px 2px 10px;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+  }
+  .section-nav::-webkit-scrollbar{display:none;}
+  .nav-pill{
+    flex-shrink:0;
+    font-size:12px;
+    letter-spacing:1px;
+    color:rgba(255,255,255,.82);
+    text-decoration:none;
+    padding:6px 14px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.20);
+    background:rgba(10,14,22,.42);
+    transition:all .2s ease;
+  }
+  .nav-pill:hover{
+    border-color:rgba(126,240,255,.8);
+    background:rgba(34,211,238,.15);
+    color:#fff;
+  }
+
+  /* 内容区块 */
+  .section{
+    margin-top:30px;
+    padding:26px 24px;
+    border-radius:16px;
+    border:1px solid var(--line);
+    background:var(--card);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 8px 30px rgba(0,0,0,.28);
+    scroll-margin-top:76px;
+  }
+  .section h2{
+    font-size:clamp(18px, 3vw, 22px);
+    font-weight:600;
+    letter-spacing:2px;
+    color:#fff;
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+    text-shadow:0 0 18px rgba(34,211,238,.25);
+  }
+  .section h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:28px;height:28px;padding:0 8px;
+    font-size:12px;letter-spacing:0;
+    color:#04121a;font-weight:700;
+    border-radius:8px;
+    background:linear-gradient(135deg,#7ef0ff,#22d3ee 55%,#4f7cff);
+    box-shadow:0 0 16px rgba(34,211,238,.35);
+  }
+  .section h3{
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:1.2px;
+    color:#9fe8ff;
+    margin:20px 0 10px;
+    padding-left:12px;
+    border-left:3px solid var(--cyan);
+  }
+  .section h3:first-of-type{margin-top:4px;}
+  .section p{
+    font-size:14.5px;
+    line-height:1.95;
+    color:rgba(228,242,255,.88);
+    margin-bottom:10px;
+    letter-spacing:.4px;
+  }
+  .section p:last-child{margin-bottom:0;}
+  .highlight{
+    color:#9fe8ff;
+    font-weight:600;
+  }
+
+  /* 痛点 / 创新 / 场景 卡片网格 */
+  .cards-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:12px;
+    margin-top:14px;
+  }
+  .sub-card{
+    padding:16px 16px;
+    border-radius:12px;
+    border:1px solid rgba(126,240,255,.16);
+    background:rgba(6,12,22,.56);
+    transition:all .22s ease;
+  }
+  .sub-card:hover{
+    border-color:rgba(126,240,255,.45);
+    transform:translateY(-2px);
+  }
+  .sub-card .tag{
+    font-size:11px;
+    letter-spacing:1.5px;
+    color:rgba(126,240,255,.85);
+    margin-bottom:6px;
+  }
+  .sub-card h4{
+    font-size:14.5px;
+    font-weight:600;
+    color:#fff;
+    margin-bottom:8px;
+    letter-spacing:.6px;
+  }
+  .sub-card p{
+    font-size:13px;
+    line-height:1.8;
+    color:var(--muted);
+    margin-bottom:0;
+  }
+
+  /* 时间轴 */
+  .timeline{
+    position:relative;
+    margin-top:10px;
+    padding-left:22px;
+    border-left:1px solid rgba(126,240,255,.28);
+  }
+  .timeline-item{
+    position:relative;
+    padding:0 0 18px 0;
+  }
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{
+    content:"";
+    position:absolute;left:-28px;top:6px;
+    width:10px;height:10px;border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 10px rgba(34,211,238,.9);
+  }
+  .timeline-date{
+    font-size:12px;
+    color:#9fe8ff;
+    letter-spacing:1px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .timeline-text{
+    margin-top:4px;
+    font-size:14px;
+    line-height:1.75;
+    color:rgba(232,244,255,.9);
+  }
+
+  /* 指标数字 */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+    gap:12px;
+    margin:16px 0 6px;
+  }
+  .stat{
+    text-align:center;
+    padding:16px 10px;
+    border-radius:12px;
+    border:1px solid rgba(126,240,255,.2);
+    background:rgba(8,15,26,.62);
+  }
+  .stat .value{
+    font-size:22px;
+    font-weight:700;
+    color:#9fe8ff;
+    letter-spacing:1px;
+    text-shadow:0 0 16px rgba(34,211,238,.35);
+  }
+  .stat .label{
+    margin-top:4px;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:.6px;
+  }
+
+  /* 列表 */
+  .list{
+    margin-top:8px;
+    padding-left:0;
+    list-style:none;
+  }
+  .list li{
+    position:relative;
+    padding-left:18px;
+    margin-bottom:8px;
+    font-size:14px;
+    line-height:1.85;
+    color:rgba(228,242,255,.88);
+  }
+  .list li::before{
+    content:"";
+    position:absolute;left:0;top:11px;
+    width:6px;height:6px;border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 6px rgba(34,211,238,.8);
+  }
+
+  /* 表格 */
+  .table-wrap{
+    overflow-x:auto;
+    margin-top:12px;
+    border-radius:12px;
+    border:1px solid rgba(126,240,255,.18);
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    min-width:520px;
+  }
+  th,td{
+    padding:10px 14px;
+    text-align:left;
+    border-bottom:1px solid rgba(126,240,255,.12);
+  }
+  th{
+    color:#9fe8ff;
+    background:rgba(34,211,238,.08);
+    font-weight:600;
+    letter-spacing:.6px;
+  }
+  td{color:rgba(230,242,255,.86);}
+  tr:last-child td{border-bottom:none;}
+
+  /* 页尾按钮 */
   .actions{
-    margin-top:34px;
+    margin-top:36px;
     display:flex;
     justify-content:center;
     gap:12px;
+    flex-wrap:wrap;
   }
   .pill{
     display:inline-flex;align-items:center;justify-content:center;
-    min-width:112px;padding:9px 24px;
+    min-width:120px;padding:10px 26px;
     font-size:13px;letter-spacing:2px;
     color:rgba(255,255,255,.9);
     text-decoration:none;
     border-radius:999px;
     border:1px solid rgba(255,255,255,.34);
-    background:rgba(10,14,22,.40);
+    background:rgba(10,14,22,.45);
     backdrop-filter:blur(8px);
     transition:all .25s ease;
   }
@@ -148,18 +404,17 @@
   }
 
   .foot{
-    margin-top:auto;
-    padding-top:40px;
+    margin-top:36px;
     text-align:center;
     font-size:12px;
     letter-spacing:2px;
     color:rgba(200,220,240,.45);
   }
 
-  @media (max-width:520px){
-    .hero{margin-top:10vh;}
+  @media (max-width:560px){
     .hero h1{letter-spacing:5px;text-indent:5px;}
-    .intro-card{padding:24px 20px;}
+    .section{padding:20px 16px;}
+    .lead-card{padding:18px 16px;}
   }
 </style>
 </head>
@@ -182,90 +437,352 @@
   </header>
 
   <main>
+    <!-- 首屏 -->
     <section class="hero">
       <div class="eyebrow">Project Introduction</div>
       <h1>能源魔方</h1>
+      <div class="hero-sub">面向模块化能源场站的智慧规划系统</div>
       <div class="divider"></div>
     </section>
 
-    <section class="intro-card">
-      <p>能源魔方——面向模块化能源场站的智慧规划系统，由广东水利电力职业技术学院能源魔方团队研发，是学校“攀登计划”重点支持的科创项目。项目聚焦新型电力系统建设下模块化建站的行业痛点，以“数据分层+智能算法+硬件兼容”为核心技术路径，打造了一套可实现“建站可预演、用地零隐患、方案秒比选”的全流程智慧规划解决方案，真正释放模块化建设“用地省、工期短、部署灵”的核心价值，为能源场站规划数字化升级提供了全新范式。
+    <section class="lead-card">
+      <p>能源魔方——面向模块化能源场站的智慧规划系统，由广东水利电力职业技术学院能源魔方团队研发，是学校“攀登计划”重点支持的科创项目。项目聚焦新型电力系统建设下模块化建站的行业痛点，以“数据分层+智能算法+硬件兼容”为核心技术路径，打造了一套可实现“建站可预演、用地零隐患、方案秒比选”的全流程智慧规划解决方案，真正释放模块化建设“用地省、工期短、部署灵”的核心价值，为能源场站规划数字化升级提供了全新范式。</p>
+      <div class="chips">
+        <span class="chip">建站可预演</span>
+        <span class="chip">用地零隐患</span>
+        <span class="chip">方案秒比选</span>
+        <span class="chip">数据分层</span>
+        <span class="chip">智能算法</span>
+        <span class="chip">硬件兼容</span>
+      </div>
+    </section>
 
-一、项目背景：政策驱动下的行业痛点
-（一）政策与行业趋势
-在国家“双碳”战略的整体部署下，《2030年前碳达峰行动方案》《加快构建新型电力系统行动方案（2024-2027年）》《关于新形势下配电网高质量发展的意见》等政策接连出台，明确要求加快构建新型电力系统，推动配电网工程提质增效。在此背景下，预制舱式模块化建站已成为行业主流形态，是破解“用地紧、工期急、协调难”行业共性难题的核心路径，全国新能源场站、交流变电站正迎来规模化建设浪潮，2030年前模块化建站将成为能源基建落地的关键支撑。
+    <!-- 章节导航 -->
+    <nav class="section-nav" aria-label="章节导航">
+      <a class="nav-pill" href="#s1">一、项目背景</a>
+      <a class="nav-pill" href="#s2">二、研发历程与目标</a>
+      <a class="nav-pill" href="#s3">三、四大核心创新</a>
+      <a class="nav-pill" href="#s4">四、运作逻辑与优势</a>
+      <a class="nav-pill" href="#s5">五、全场景适配</a>
+      <a class="nav-pill" href="#s6">六、落地应用与成效</a>
+      <a class="nav-pill" href="#s7">七、行业认可与成果</a>
+      <a class="nav-pill" href="#s8">八、团队与支撑</a>
+      <a class="nav-pill" href="#s9">九、未来展望</a>
+    </nav>
 
-（二）行业核心痛点
-模块化硬件快速普及的同时，规划环节的升级却严重滞后，模块化的优势并未真正发挥，行业长期面临三大核心困境：
-第一，信息割裂，协同效率低下。设计、设备、施工三方存在严重的信息孤岛，规划早期缺乏跨方协同；站址方案复杂时，设计参数、设备规格、施工条件信息不互通，导致多方协调工作量极大。项目建设常面临中途站址调整、沿线地下管网交叉等突发问题，土建、电气安装、调试验收全流程工期紧张，严重影响建站效率。
-第二，缺乏预演，隐患后期集中爆发。面对复杂地形与用地条件，规划早期多依赖经验粗估，缺乏数字化地形预演与合规校验，导致用地隐患、工程矛盾在施工甚至运维期集中暴露。行业统计显示，变电站约30%的返工源于设计阶段未排查的隐蔽工程矛盾，单站直接损失超千万元，甚至出现“建完再拆”的极端情况；张家口、河北张北等地多个风电项目均曾因早期用地规划失策陷入停工困境，造成巨大的资源浪费。
-第三，规划逻辑滞后，模块化优势空转。行业已进入模块化建站时代，但规划模式仍停留在传统站的设计思路，仅实现了硬件的模块化，未完成规划逻辑的模块化升级，导致模块化建站的灵活性、快捷性未能充分发挥，“模块升级、规划不升级”成为行业普遍痛点。
+    <!-- 一 -->
+    <section class="section" id="s1">
+      <h2><span class="num">一</span>项目背景：政策驱动下的行业痛点</h2>
 
-二、研发历程与目标思路
-（一）研发历程
-项目自2025年启动，遵循“痛点洞察-技术研发-试点验证-迭代上线”的递进路径稳步推进：2025年2月，完成行业痛点深度调研，锚定模块化场站规划的核心研发方向；2025年5月，完成智慧规划系统雏形搭建，建成核心研发数据库，实现主交一体式、主交分体式等多种舱体布局设计，支持静音模式、普通模式等多场景选型；2025年8月，完成关键信息包技术研发，将边缘算法融入系统，完成第一轮智能迭代；2025年12月，肇庆蓝钟站试点成功落地，完成现场验证；2026年7月，与广东电网有限责任公司达成深度合作，推进项目试点深化；2026年9月，系统正式完成迭代上线，投入实际工程应用。
+      <h3>（一）政策与行业趋势</h3>
+      <p>在国家“双碳”战略的整体部署下，《2030年前碳达峰行动方案》《加快构建新型电力系统行动方案（2024-2027年）》《关于新形势下配电网高质量发展的意见》等政策接连出台，明确要求加快构建新型电力系统，推动配电网工程提质增效。在此背景下，预制舱式模块化建站已成为行业主流形态，是破解“用地紧、工期急、协调难”行业共性难题的核心路径，全国新能源场站、交流变电站正迎来规模化建设浪潮，2030年前模块化建站将成为能源基建落地的关键支撑。</p>
 
-（二）核心研发目标
-针对行业痛点，我们确立了“做减法+做提升”的双维度研发目标，让模块化规划突破困境：
-做减法，让模块轻盈起来。紧盯安装核心特性，剥离非必要工程参数，将信息收敛到安装布置的最基础数据集；实现输入初步需求即可快速推演站址布局，把复杂的“建站”过程简化为标准化的“拼模块”。
-做提升，让模块丰富起来。在基础信息调取的过程中，同步搭载电气接线、投资造价等关键信息；实现全要素成果展示，让规划方案的技术参数、经济指标一目了然。
+      <h3>（二）行业核心痛点</h3>
+      <p>模块化硬件快速普及的同时，规划环节的升级却严重滞后，模块化的优势并未真正发挥，行业长期面临三大核心困境：</p>
+      <div class="cards-grid">
+        <div class="sub-card">
+          <div class="tag">痛点 01</div>
+          <h4>信息割裂，协同效率低下</h4>
+          <p>设计、设备、施工三方存在严重的信息孤岛，规划早期缺乏跨方协同；站址方案复杂时，设计参数、设备规格、施工条件信息不互通，导致多方协调工作量极大。项目建设常面临中途站址调整、沿线地下管网交叉等突发问题，土建、电气安装、调试验收全流程工期紧张，严重影响建站效率。</p>
+        </div>
+        <div class="sub-card">
+          <div class="tag">痛点 02</div>
+          <h4>缺乏预演，隐患后期集中爆发</h4>
+          <p>面对复杂地形与用地条件，规划早期多依赖经验粗估，缺乏数字化地形预演与合规校验，导致用地隐患、工程矛盾在施工甚至运维期集中暴露。行业统计显示，变电站约30%的返工源于设计阶段未排查的隐蔽工程矛盾，单站直接损失超千万元，甚至出现“建完再拆”的极端情况；张家口、河北张北等地多个风电项目均曾因早期用地规划失策陷入停工困境，造成巨大的资源浪费。</p>
+        </div>
+        <div class="sub-card">
+          <div class="tag">痛点 03</div>
+          <h4>规划逻辑滞后，模块化优势空转</h4>
+          <p>行业已进入模块化建站时代，但规划模式仍停留在传统站的设计思路，仅实现了硬件的模块化，未完成规划逻辑的模块化升级，导致模块化建站的灵活性、快捷性未能充分发挥，“模块升级、规划不升级”成为行业普遍痛点。</p>
+        </div>
+      </div>
+    </section>
 
-（三）整体研发思路
-项目围绕“数据轻盈化、过程可视化、决策最优化”三大方向搭建整体逻辑：一是分层数据设计，采用基础+进阶的数据分层架构，兼顾快速布置与信息集成；二是建站模拟预演，搭建用户友好系统界面，引入边缘算法开展用地模拟分析，实现风险前置；三是算法多维推优，利用TOPSIS算法开展技术与经济多维度分析，输出最优方案；最终形成模块化场站早期规划可推演新范式，全面提升规划决策的质量与效率。
+    <!-- 二 -->
+    <section class="section" id="s2">
+      <h2><span class="num">二</span>研发历程与目标思路</h2>
 
-三、四大核心创新，构建完整技术壁垒
-项目核心创新覆盖数据、硬件、算法、工程闭环四大维度，形成了从底层数据到现场落地的全链条技术体系。
+      <h3>（一）研发历程</h3>
+      <p>项目自2025年启动，遵循“痛点洞察-技术研发-试点验证-迭代上线”的递进路径稳步推进：</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2025.02</div>
+          <div class="timeline-text">完成行业痛点深度调研，锚定模块化场站规划的核心研发方向。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2025.05</div>
+          <div class="timeline-text">完成智慧规划系统雏形搭建，建成核心研发数据库，实现主交一体式、主交分体式等多种舱体布局设计，支持静音模式、普通模式等多场景选型。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2025.08</div>
+          <div class="timeline-text">完成关键信息包技术研发，将边缘算法融入系统，完成第一轮智能迭代。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2025.12</div>
+          <div class="timeline-text">肇庆蓝钟站试点成功落地，完成现场验证。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2026.07</div>
+          <div class="timeline-text">与广东电网有限责任公司达成深度合作，推进项目试点深化。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2026.09</div>
+          <div class="timeline-text">系统正式完成迭代上线，投入实际工程应用。</div>
+        </div>
+      </div>
 
-第一，分层封装的关键信息包设计。我们首创“基础数据包+进阶数据包”的分层数据架构，解决了“效率”与“信息完整度”的行业矛盾：基础数据包仅提取占地尺寸、占地性质、设备类型、安装拼接方向等与安装直接相关的核心信息，可实现规划早期的快速灵活布置，支撑方案快速推演，满足前期多方案比选的效率需求。进阶数据包在基础数据之上集成高压开关柜、变压器、低压配电柜等全设备的电气接线、模块成本、参数规格等进阶信息，可同步生成布置方案、接线方案与造价测算，实现信息集成化输出。通过关键信息分层封装，真正实现了快速布置与信息集成同步完成，兼顾了规划的“轻量高效”和“要素齐全”。
+      <h3>（二）核心研发目标</h3>
+      <p>针对行业痛点，我们确立了“做减法+做提升”的双维度研发目标，让模块化规划突破困境：</p>
+      <div class="cards-grid">
+        <div class="sub-card">
+          <div class="tag">做减法</div>
+          <h4>让模块轻盈起来</h4>
+          <p>紧盯安装核心特性，剥离非必要工程参数，将信息收敛到安装布置的最基础数据集；实现输入初步需求即可快速推演站址布局，把复杂的“建站”过程简化为标准化的“拼模块”。</p>
+        </div>
+        <div class="sub-card">
+          <div class="tag">做提升</div>
+          <h4>让模块丰富起来</h4>
+          <p>在基础信息调取的过程中，同步搭载电气接线、投资造价等关键信息；实现全要素成果展示，让规划方案的技术参数、经济指标一目了然。</p>
+        </div>
+      </div>
 
-第二，可更换式连接层兼容底座。针对传统底座“一舱一建、换舱重建”的高成本问题，我们创新研发了可更换式连接层兼容底座，采用“基础底座+可换连接层+舱体”的三级架构：底部基础一次建成，可适配多类型、多规格能源舱体，实现“一次建设、多舱复用”；中间设置标准化可更换连接层，集成设备接口层、抗震层、布线层，舱体升级或更换时，仅需更换连接层转接部件，无需重建土建基础；可根据舱体外形、孔位、承载需求定制定位板与转换接口，前置完成选型、配置、兼容校核。
-对比传统方案，该底座实现了颠覆性升级：换舱方式上，传统是土建重建、全底座拆除重施工，本方案仅更换连接层，下部底座完全复用；基础投入上，传统是一舱一建、重复投入，本方案一次建成，支持多舱多次复用；造价构成上，传统是土建占比高、重复浪费严重，本方案仅产生转接部件成本，工程成本显著降低；校核时机上，传统是换舱后事后校核、问题滞后，本方案接口兼容校核前置，换舱即可适配；施工周期上，传统是长周期土建施工，本方案标准化预制，现场快速装配。该底座彻底解决了场站升级改造的重复投入问题，实现了多类型能源舱体快速、灵活、低成本更替。
+      <h3>（三）整体研发思路</h3>
+      <p>项目围绕“数据轻盈化、过程可视化、决策最优化”三大方向搭建整体逻辑：一是分层数据设计，采用基础+进阶的数据分层架构，兼顾快速布置与信息集成；二是建站模拟预演，搭建用户友好系统界面，引入边缘算法开展用地模拟分析，实现风险前置；三是算法多维推优，利用TOPSIS算法开展技术与经济多维度分析，输出最优方案；最终形成模块化场站早期规划可推演新范式，全面提升规划决策的质量与效率。</p>
+    </section>
 
-第三，双算法驱动的智能规划引擎。我们在系统中集成了边缘算法+TOPSIS算法双算法模型，打造智能化规划决策引擎，替代传统经验式决策：边缘算法用于空间预演，引入边缘计算能力，开展用地模拟分析与三维空间预演，前置筛查用地红线、生态红线、湿地、天然林地等合规风险，精准判断用地安全性，从源头规避后期停工风险。TOPSIS算法用于方案择优，基于电压等级、投资成本、设备型式、设备数量、布置尺寸、安装信息等多维度指标，对多套布局方案进行技术与经济综合量化分析，通过多维度评分排序自动输出最优建站方案。
+    <!-- 三 -->
+    <section class="section" id="s3">
+      <h2><span class="num">三</span>四大核心创新，构建完整技术壁垒</h2>
+      <p>项目核心创新覆盖数据、硬件、算法、工程闭环四大维度，形成了从底层数据到现场落地的全链条技术体系。</p>
 
-第四，打通数字到现场的工程闭环。通过“关键信息包的数据支撑+可换连接层的接口支撑”，我们彻底打通了从数字规划推演到产品现场落地的工程闭环：系统输出的方案可直接匹配预制舱产品参数与底座接口标准，接口兼容校核前置到规划阶段，真正实现了“设计即适配、方案可落地”，解决了行业长期存在的“设计与现场脱节”问题。
+      <div class="cards-grid">
+        <div class="sub-card">
+          <div class="tag">创新 01 · 数据</div>
+          <h4>分层封装的关键信息包设计</h4>
+          <p>首创“基础数据包+进阶数据包”的分层数据架构，解决“效率”与“信息完整度”的行业矛盾：基础数据包仅提取占地尺寸、占地性质、设备类型、安装拼接方向等与安装直接相关的核心信息，可实现规划早期的快速灵活布置，支撑方案快速推演，满足前期多方案比选的效率需求。进阶数据包在基础数据之上集成高压开关柜、变压器、低压配电柜等全设备的电气接线、模块成本、参数规格等进阶信息，可同步生成布置方案、接线方案与造价测算，实现信息集成化输出。通过关键信息分层封装，真正实现了快速布置与信息集成同步完成，兼顾了规划的“轻量高效”和“要素齐全”。</p>
+        </div>
 
-四、系统运作逻辑与核心优势
-（一）三层运作架构
-能源魔方智慧规划系统采用“输入-分析-输出”三层标准化运作逻辑：数据输入层，用户仅需录入用地红线范围、建设规模等基础需求，系统自动调用关键信息包匹配参数与尺寸，调取基础数据完成首层布置，并自动衔接进阶数据。逻辑分析层，集成双算法模型，一方面通过边缘算法完成空间预演与用地风险排查，另一方面通过TOPSIS算法完成多方案量化评估与比选。方案输出层，输出多套站址布局方案，同步导出方案图纸、设备参数、造价测算、占地指标等全套成果，供设计人员直接比选使用。
+        <div class="sub-card">
+          <div class="tag">创新 02 · 硬件</div>
+          <h4>可更换式连接层兼容底座</h4>
+          <p>针对传统底座“一舱一建、换舱重建”的高成本问题，创新研发了可更换式连接层兼容底座，采用“基础底座+可换连接层+舱体”的三级架构：底部基础一次建成，可适配多类型、多规格能源舱体，实现“一次建设、多舱复用”；中间设置标准化可更换连接层，集成设备接口层、抗震层、布线层，舱体升级或更换时，仅需更换连接层转接部件，无需重建土建基础；可根据舱体外形、孔位、承载需求定制定位板与转换接口，前置完成选型、配置、兼容校核。</p>
+        </div>
 
-（二）差异化竞争优势
-对比传统设计院模式与通用AI规划工具，项目具备显著的差异化优势：对比传统设计院串行设计模式，传统模式采用多专业串行设计，方案调整牵连大、流程重构难度高、隐患检出率低；我们的系统实现模块协同、方案快速调整、空间快速预演、隐患前置排查，规划效率与风险防控能力大幅提升。对比通用AI生成工具，通用工具脱离真实地形约束、安装规则识别有限、工程依据难以追溯；我们的系统基于电力行业专业标准数据与关键信息包驱动，完全符合场站建设规范，工程适配性强，成果可直接落地应用。
+        <div class="sub-card">
+          <div class="tag">创新 03 · 算法</div>
+          <h4>双算法驱动的智能规划引擎</h4>
+          <p>在系统中集成了边缘算法+TOPSIS算法双算法模型，打造智能化规划决策引擎，替代传统经验式决策：边缘算法用于空间预演，引入边缘计算能力，开展用地模拟分析与三维空间预演，前置筛查用地红线、生态红线、湿地、天然林地等合规风险，精准判断用地安全性，从源头规避后期停工风险。TOPSIS算法用于方案择优，基于电压等级、投资成本、设备型式、设备数量、布置尺寸、安装信息等多维度指标，对多套布局方案进行技术与经济综合量化分析，通过多维度评分排序自动输出最优建站方案。</p>
+        </div>
 
-五、全场景适配能力
-能源魔方系统可适配四大类典型建站场景，直面极端用地与工期挑战：一是传统变电站升级改造，适配老旧站扩容、设备换代需求，通过兼容底座实现快速换舱升级，大幅减少停电时间与现场施工量。二是新能源储能型变电站，支持光储充融合等新型场站规划，可灵活匹配储能舱、变流舱、光伏并网舱等多类型模块组合。三是复杂地形攻坚建站，针对山地、丘陵等复杂地形，通过边缘算法提前模拟地形条件，规避用地风险，最优适配站址布局。四是短窗期极速建站，针对工期紧张的应急项目，通过模块化快速推演与方案输出，配合预制舱快速装配能力，实现极速建站。
+        <div class="sub-card">
+          <div class="tag">创新 04 · 工程闭环</div>
+          <h4>打通数字到现场的工程闭环</h4>
+          <p>通过“关键信息包的数据支撑+可换连接层的接口支撑”，彻底打通了从数字规划推演到产品现场落地的工程闭环：系统输出的方案可直接匹配预制舱产品参数与底座接口标准，接口兼容校核前置到规划阶段，真正实现了“设计即适配、方案可落地”，解决了行业长期存在的“设计与现场脱节”问题。</p>
+        </div>
+      </div>
 
-六、落地应用与实际成效
-目前项目已完成技术研发与工程试点，在肇庆蓝钟35kV变电站完成落地验证，与广东电网有限责任公司开展深度合作，取得了显著的应用成效。
+      <h3>兼容底座对比传统方案</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>传统方案</th>
+              <th>能源魔方方案</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>换舱方式</td>
+              <td>土建重建、全底座拆除重施工</td>
+              <td>仅更换连接层，下部底座完全复用</td>
+            </tr>
+            <tr>
+              <td>基础投入</td>
+              <td>一舱一建、重复投入</td>
+              <td>一次建成，支持多舱多次复用</td>
+            </tr>
+            <tr>
+              <td>造价构成</td>
+              <td>土建占比高、重复浪费严重</td>
+              <td>仅产生转接部件成本，工程成本显著降低</td>
+            </tr>
+            <tr>
+              <td>校核时机</td>
+              <td>换舱后事后校核、问题滞后</td>
+              <td>接口兼容校核前置，换舱即可适配</td>
+            </tr>
+            <tr>
+              <td>施工周期</td>
+              <td>长周期土建施工</td>
+              <td>标准化预制，现场快速装配</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-（一）试点核心指标
-经用户回访验证，项目三项核心指标全面达标：决策工期大幅缩短，规划效率显著提升；投资成本减少约15%-20%，有效降低工程投入；用地面积明显减少，土地利用率大幅提升。用户反馈系统可直观呈现产品占地、外形、造价、噪音等核心信息，快速响应城市电网用电需求，达到预期应用效果，具备广泛推广价值。
+    <!-- 四 -->
+    <section class="section" id="s4">
+      <h2><span class="num">四</span>系统运作逻辑与核心优势</h2>
 
-（二）行业三维价值
-项目从效率、用地、生态三个维度，为能源基建赋予全新价值：一是决策效率价值，将风险校核前置到方案阶段，有效避免“建完再拆”的决策性浪费，可规避行业约30%由设计隐患导致的返工损失。二是用地指标价值，模块化变电站占地较传统站大幅减少，部分35kV预制舱站占地不到500㎡，仅为同等规模传统站的三分之一左右；单站可节约用地约0.2hm²，直接降低征地成本与耕地占用压力。三是生态安全价值，通过算法前置规避生态红线、湿地与天然林地，同时模块化建设大幅减少现场施工量，降低对森林、湿地生态系统的扰动，践行绿色建站理念。
+      <h3>（一）三层运作架构</h3>
+      <p>能源魔方智慧规划系统采用“输入-分析-输出”三层标准化运作逻辑：</p>
+      <ul class="list">
+        <li><span class="highlight">数据输入层：</span>用户仅需录入用地红线范围、建设规模等基础需求，系统自动调用关键信息包匹配参数与尺寸，调取基础数据完成首层布置，并自动衔接进阶数据。</li>
+        <li><span class="highlight">逻辑分析层：</span>集成双算法模型，一方面通过边缘算法完成空间预演与用地风险排查，另一方面通过TOPSIS算法完成多方案量化评估与比选。</li>
+        <li><span class="highlight">方案输出层：</span>输出多套站址布局方案，同步导出方案图纸、设备参数、造价测算、占地指标等全套成果，供设计人员直接比选使用。</li>
+      </ul>
 
-七、行业认可与知识产权成果
-（一）权威专家推荐
-项目技术水平获得了电力行业权威专家的高度认可：南方电网能源发展研究院变电储能资深专家、教授级高级工程师殷雪莉评价，项目创新结合预制舱式变电站灵活用地、快速建站优势，开发的智慧平台高度适配城市电网用户需求，是具备推广价值与发展前景的创新成果。珠海隆光电力工程有限公司总经理、高级工程师黄皆斌，广州居云山信息科技有限公司等行业主体均出具了正式推荐意见，对项目的技术水平、应用意义给予充分肯定。
+      <h3>（二）差异化竞争优势</h3>
+      <p>对比传统设计院模式与通用AI规划工具，项目具备显著的差异化优势：对比传统设计院串行设计模式，传统模式采用多专业串行设计，方案调整牵连大、流程重构难度高、隐患检出率低；我们的系统实现模块协同、方案快速调整、空间快速预演、隐患前置排查，规划效率与风险防控能力大幅提升。对比通用AI生成工具，通用工具脱离真实地形约束、安装规则识别有限、工程依据难以追溯；我们的系统基于电力行业专业标准数据与关键信息包驱动，完全符合场站建设规范，工程适配性强，成果可直接落地应用。</p>
+    </section>
 
-（二）知识产权与成果
-项目已形成覆盖“数据-软件-硬件”的完整创新体系，构建了智慧规划领域的核心技术壁垒：发明专利受理10项，软件著作权9项；学术论文录用1项、发表2项、实质审查3项；成果入选《中国科技人才》杂志，成为智能建站领域的代表性学生科创项目。
-项目负责人陈泓举也凭借该项目斩获德国纽伦堡国际发明展铜奖、广东省大学生计算机设计大赛省铜奖、第十八届“挑战杯”一等奖、广东水电学院“学习与科创之星”等多项荣誉。
+    <!-- 五 -->
+    <section class="section" id="s5">
+      <h2><span class="num">五</span>全场景适配能力</h2>
+      <p>能源魔方系统可适配四大类典型建站场景，直面极端用地与工期挑战：</p>
+      <div class="cards-grid">
+        <div class="sub-card">
+          <div class="tag">场景 01</div>
+          <h4>传统变电站升级改造</h4>
+          <p>适配老旧站扩容、设备换代需求，通过兼容底座实现快速换舱升级，大幅减少停电时间与现场施工量。</p>
+        </div>
+        <div class="sub-card">
+          <div class="tag">场景 02</div>
+          <h4>新能源储能型变电站</h4>
+          <p>支持光储充融合等新型场站规划，可灵活匹配储能舱、变流舱、光伏并网舱等多类型模块组合。</p>
+        </div>
+        <div class="sub-card">
+          <div class="tag">场景 03</div>
+          <h4>复杂地形攻坚建站</h4>
+          <p>针对山地、丘陵等复杂地形，通过边缘算法提前模拟地形条件，规避用地风险，最优适配站址布局。</p>
+        </div>
+        <div class="sub-card">
+          <div class="tag">场景 04</div>
+          <h4>短窗期极速建站</h4>
+          <p>针对工期紧张的应急项目，通过模块化快速推演与方案输出，配合预制舱快速装配能力，实现极速建站。</p>
+        </div>
+      </div>
+    </section>
 
-八、团队与支撑体系
-（一）核心团队
-能源魔方团队由广东水利电力职业技术学院供用电技术专业学生组成，形成了分工明确、闭环协同的跨专业团队：陈泓举担任项目负责人，统筹项目整体推进，负责系统框架搭建与任务分工；邓浩睿负责系统架构，熟悉变电站建设规范，负责智慧建站系统的整体框架搭建，划分系统各功能模块；陈樟乐负责站型选型，收集舱体尺寸、容量、接入要求等资料，梳理储能模块排布规则，配合完成储能舱适配与组合；冯希霖负责方案设计，熟悉场站建设规范，对照行业标准校验方案合规性，保障输出方案符合建设要求；王春雨负责市场营销，收集各类变电站、光伏场站设计案例与参数，负责客户对接与市场调研。
+    <!-- 六 -->
+    <section class="section" id="s6">
+      <h2><span class="num">六</span>落地应用与实际成效</h2>
+      <p>目前项目已完成技术研发与工程试点，在肇庆蓝钟35kV变电站完成落地验证，与广东电网有限责任公司开展深度合作，取得了显著的应用成效。</p>
 
-（二）校企双导师指导
-项目配备了强大的校企双导师团队，提供全方位专业支撑：工程技术导师程昕高级工程师，是电力行业优秀工程设计一、二等奖获得者，电力建设科学技术进步奖二等奖得主，变电科技孵化室主持人；教学名师导师吴靓教授，是国家级教学资源库主持人，省级名师（名匠）工作室主持人，教师教学能力比赛国家级一等奖获得者；思政引领导师陈彩琼老师，是广东省“技能成才 强国有我”优秀指导老师，“挑战杯”创业计划竞赛省铜奖指导老师；企业导师为深圳唯诚总工等场外资深技术专家，提供一线工程实践指导。
+      <h3>（一）试点核心指标</h3>
+      <p>经用户回访验证，项目三项核心指标全面达标：</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="value">工期缩短</div>
+          <div class="label">决策与规划效率显著提升</div>
+        </div>
+        <div class="stat">
+          <div class="value">15%-20%</div>
+          <div class="label">投资成本有效降低</div>
+        </div>
+        <div class="stat">
+          <div class="value">用地减少</div>
+          <div class="label">土地利用率大幅提升</div>
+        </div>
+      </div>
+      <p>用户反馈系统可直观呈现产品占地、外形、造价、噪音等核心信息，快速响应城市电网用电需求，达到预期应用效果，具备广泛推广价值。</p>
 
-九、未来展望
-接下来，我们将按照“技术深化-产品完善-场景验证-标准推广”的路径持续迭代升级：2027年开展新能源场景深度试点，精准定位系统在光储新能源站的应用盲区，开展深度试点，收集真实运行数据与用户反馈；2028年推进系统与算法智能升级，基于试点反馈，优化用地风险预判模型与方案比选算法，提升全场景适配能力；2029年实现行业标准化推广，参与行业技术交流，推动“关键信息包”与“规划流程”的行业标准化落地，实现规模化推广。
-我们始终秉持“以模块丈量土地，用智慧点亮绿能”的核心理念，致力于为新型电力系统建设提供更高效、更经济、更绿色的智慧规划解决方案，助力国家双碳目标落地。</p>
+      <h3>（二）行业三维价值</h3>
+      <div class="cards-grid">
+        <div class="sub-card">
+          <div class="tag">效率维度</div>
+          <h4>决策效率价值</h4>
+          <p>将风险校核前置到方案阶段，有效避免“建完再拆”的决策性浪费，可规避行业约30%由设计隐患导致的返工损失。</p>
+        </div>
+        <div class="sub-card">
+          <div class="tag">用地维度</div>
+          <h4>用地指标价值</h4>
+          <p>模块化变电站占地较传统站大幅减少，部分35kV预制舱站占地不到500㎡，仅为同等规模传统站的三分之一左右；单站可节约用地约0.2hm²，直接降低征地成本与耕地占用压力。</p>
+        </div>
+        <div class="sub-card">
+          <div class="tag">生态维度</div>
+          <h4>生态安全价值</h4>
+          <p>通过算法前置规避生态红线、湿地与天然林地，同时模块化建设大幅减少现场施工量，降低对森林、湿地生态系统的扰动，践行绿色建站理念。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 七 -->
+    <section class="section" id="s7">
+      <h2><span class="num">七</span>行业认可与知识产权成果</h2>
+
+      <h3>（一）权威专家推荐</h3>
+      <p>项目技术水平获得了电力行业权威专家的高度认可：南方电网能源发展研究院变电储能资深专家、教授级高级工程师殷雪莉评价，项目创新结合预制舱式变电站灵活用地、快速建站优势，开发的智慧平台高度适配城市电网用户需求，是具备推广价值与发展前景的创新成果。珠海隆光电力工程有限公司总经理、高级工程师黄皆斌，广州居云山信息科技有限公司等行业主体均出具了正式推荐意见，对项目的技术水平、应用意义给予充分肯定。</p>
+
+      <h3>（二）知识产权与成果</h3>
+      <div class="stats">
+        <div class="stat">
+          <div class="value">10 项</div>
+          <div class="label">发明专利受理</div>
+        </div>
+        <div class="stat">
+          <div class="value">9 项</div>
+          <div class="label">软件著作权</div>
+        </div>
+        <div class="stat">
+          <div class="value">6 项</div>
+          <div class="label">论文录用/发表/实质审查</div>
+        </div>
+      </div>
+      <p>项目已形成覆盖“数据-软件-硬件”的完整创新体系，构建了智慧规划领域的核心技术壁垒：发明专利受理10项，软件著作权9项；学术论文录用1项、发表2项、实质审查3项；成果入选《中国科技人才》杂志，成为智能建站领域的代表性学生科创项目。</p>
+      <p>项目负责人陈泓举也凭借该项目斩获德国纽伦堡国际发明展铜奖、广东省大学生计算机设计大赛省铜奖、第十八届“挑战杯”一等奖、广东水电学院“学习与科创之星”等多项荣誉。</p>
+    </section>
+
+    <!-- 八 -->
+    <section class="section" id="s8">
+      <h2><span class="num">八</span>团队与支撑体系</h2>
+
+      <h3>（一）核心团队</h3>
+      <p>能源魔方团队由广东水利电力职业技术学院供用电技术专业学生组成，形成了分工明确、闭环协同的跨专业团队：</p>
+      <ul class="list">
+        <li><span class="highlight">陈泓举（项目负责人）：</span>统筹项目整体推进，负责系统框架搭建与任务分工。</li>
+        <li><span class="highlight">邓浩睿（系统架构）：</span>熟悉变电站建设规范，负责智慧建站系统的整体框架搭建，划分系统各功能模块。</li>
+        <li><span class="highlight">陈樟乐（站型选型）：</span>收集舱体尺寸、容量、接入要求等资料，梳理储能模块排布规则，配合完成储能舱适配与组合。</li>
+        <li><span class="highlight">冯希霖（方案设计）：</span>熟悉场站建设规范，对照行业标准校验方案合规性，保障输出方案符合建设要求。</li>
+        <li><span class="highlight">王春雨（市场营销）：</span>收集各类变电站、光伏场站设计案例与参数，负责客户对接与市场调研。</li>
+      </ul>
+
+      <h3>（二）校企双导师指导</h3>
+      <p>项目配备了强大的校企双导师团队，提供全方位专业支撑：</p>
+      <ul class="list">
+        <li><span class="highlight">工程技术导师 程昕 高级工程师：</span>电力行业优秀工程设计一、二等奖获得者，电力建设科学技术进步奖二等奖得主，变电科技孵化室主持人。</li>
+        <li><span class="highlight">教学名师导师 吴靓 教授：</span>国家级教学资源库主持人，省级名师（名匠）工作室主持人，教师教学能力比赛国家级一等奖获得者。</li>
+        <li><span class="highlight">思政引领导师 陈彩琼 老师：</span>广东省“技能成才 强国有我”优秀指导老师，“挑战杯”创业计划竞赛省铜奖指导老师。</li>
+        <li><span class="highlight">企业导师：</span>深圳唯诚总工等场外资深技术专家，提供一线工程实践指导。</li>
+      </ul>
+    </section>
+
+    <!-- 九 -->
+    <section class="section" id="s9">
+      <h2><span class="num">九</span>未来展望</h2>
+      <p>接下来，我们将按照“技术深化-产品完善-场景验证-标准推广”的路径持续迭代升级：</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2027</div>
+          <div class="timeline-text">开展新能源场景深度试点，精准定位系统在光储新能源站的应用盲区，开展深度试点，收集真实运行数据与用户反馈。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2028</div>
+          <div class="timeline-text">推进系统与算法智能升级，基于试点反馈，优化用地风险预判模型与方案比选算法，提升全场景适配能力。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2029</div>
+          <div class="timeline-text">实现行业标准化推广，参与行业技术交流，推动“关键信息包”与“规划流程”的行业标准化落地，实现规模化推广。</div>
+        </div>
+      </div>
+      <p style="margin-top:16px;">我们始终秉持“以模块丈量土地，用智慧点亮绿能”的核心理念，致力于为新型电力系统建设提供更高效、更经济、更绿色的智慧规划解决方案，助力国家双碳目标落地。</p>
     </section>
 
     <div class="actions">
       <a class="pill" href="index.html">返回首页</a>
+      <a class="pill" href="devices.html">设备清单</a>
     </div>
   </main>
 
